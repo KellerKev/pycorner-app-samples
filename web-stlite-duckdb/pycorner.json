@@ -1,0 +1,2 @@
+{ "project": { "name": "Streamlit + DuckDB (own stack)", "type": "web",
+  "description": "A web app that mounts its own pinned stlite (Streamlit in Pyodide 0.27), so DuckDB installs." } }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your own WebAssembly</title>
+  <meta name="description" content="Ships its own .wasm module and uses the PyCorner services through pycorner.js.">
+  <style>body { font-family: system-ui, sans-serif; padding: 1.5rem; max-width: 48rem; margin: auto; } pre { background: #8881; padding: .75rem; }</style>
+</head>
+<body>
+  <h1>⚙️ Your own WebAssembly</h1>
+  <p>This app ships <code>add.wasm</code> (built from <code>add.wat</code>) as a project file and loads it relatively.
+     It also shows <code>/pycorner.js</code>, the platform's services for web apps.</p>
+  <p><input id="a" type="number" value="2"> + <input id="b" type="number" value="3"> = <b id="sum">…</b></p>
+  <pre id="services">checking the PyCorner services…</pre>
+<script type="module">
+const { instance } = await WebAssembly.instantiateStreaming(fetch("./add.wasm"));
+const show = () => document.getElementById("sum").textContent =
+  instance.exports.add(+document.getElementById("a").value, +document.getElementById("b").value);
+document.getElementById("a").oninput = document.getElementById("b").oninput = show;
+show();
+
+// pycorner.js exists where PyCorner or eutonomous serves the app; elsewhere this part just says so.
+const box = document.getElementById("services");
+try {
+  const { default: pycorner } = await import("/pycorner.js");
+  box.textContent = `pycorner.js loaded; app token present: ${!!pycorner.token}.\n` +
+    "Make a Database, API or AI resource under Resources, then e.g.:\n" +
+    '  await pycorner.db("mydb").query("select 1")\n  await pycorner.ai().chat("Hello")';
+} catch {
+  box.textContent = "Not served by PyCorner here, so /pycorner.js isn't available.";
+}
+</script>
+</body>
+</html>

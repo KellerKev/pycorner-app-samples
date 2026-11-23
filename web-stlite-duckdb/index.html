@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streamlit + DuckDB, your own stack</title>
+  <meta name="description" content="A web app that mounts its own pinned stlite (Streamlit in Pyodide 0.27) so DuckDB installs.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.80.5/build/style.css">
+  <style>html, body, #root { margin: 0; height: 100%; }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+// Your own Streamlit runtime: stlite pinned to a version on Pyodide 0.27, which ships DuckDB.
+// app.py is a project file, fetched relatively and handed to stlite.
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.80.5/build/stlite.js";
+const app = await (await fetch("./app.py")).text();
+mount({ requirements: ["duckdb", "pandas"], entrypoint: "app.py", files: { "app.py": app } },
+      document.getElementById("root"));
+</script>
+</body>
+</html>

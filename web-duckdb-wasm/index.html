@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuckDB-Wasm explorer</title>
+  <meta name="description" content="Drop a CSV or Parquet file and query it with DuckDB-Wasm, in plain JavaScript.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <h1>🦆 DuckDB-Wasm explorer</h1>
+  <p class="sub">Drop a CSV or Parquet file here, or query the sample table. Plain HTML and JavaScript.</p>
+  <div id="drop">Drop a file, or <label><input type="file" id="file" accept=".csv,.parquet" hidden><u>choose one</u></label></div>
+  <textarea id="sql">SELECT region, count(*) AS orders, round(sum(revenue), 2) AS revenue
+FROM data GROUP BY region ORDER BY revenue DESC</textarea>
+  <button id="run" disabled>Run</button> <span id="status">Loading DuckDB…</span>
+  <div id="out"></div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

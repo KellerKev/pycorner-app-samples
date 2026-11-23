@@ -1,0 +1,2 @@
+{ "project": { "name": "Your own WebAssembly", "type": "web",
+  "description": "Ships its own .wasm module and uses the PyCorner services through pycorner.js." } }

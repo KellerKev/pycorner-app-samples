@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pyodide + DuckDB, your own runtime</title>
+  <meta name="description" content="A web app that boots Pyodide itself, installs DuckDB and runs analysis.py from the project.">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; } main { max-width: 56rem; margin: 0 auto; }
+    textarea { width: 100%; min-height: 10rem; font: 14px/1.5 ui-monospace, monospace; box-sizing: border-box; }
+    button { padding: .5rem 1rem; margin: .5rem 0; } pre { background: #8881; padding: .75rem; white-space: pre-wrap; }
+    #status { opacity: .7; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>🐍 Pyodide + 🦆 DuckDB</h1>
+  <p>This page brings its own runtime: it loads Pyodide, installs DuckDB and pandas, and runs
+     <code>analysis.py</code> from this project. Edit the code below and run it again.</p>
+  <textarea id="code" spellcheck="false">loading analysis.py…</textarea>
+  <button id="run" disabled>Run</button> <span id="status">Loading Python…</span>
+  <pre id="out"></pre>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js"></script>
+<script type="module">
+const status = document.getElementById("status"), out = document.getElementById("out");
+const code = document.getElementById("code");
+code.value = await (await fetch("./analysis.py")).text();     // a project file, fetched relatively
+const py = await loadPyodide({ stdout: (t) => (out.textContent += t + "\n"), stderr: (t) => (out.textContent += t + "\n") });
+status.textContent = "Installing DuckDB and pandas…";
+await py.loadPackage(["duckdb", "pandas"]);
+status.textContent = "Ready.";
+const run = document.getElementById("run");
+run.disabled = false;
+run.onclick = async () => {
+  out.textContent = ""; status.textContent = "Running…";
+  try { await py.runPythonAsync(code.value); status.textContent = "Done."; }
+  catch (e) { out.textContent += e.message; status.textContent = "Error."; }
+};
+run.onclick();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{ "project": { "name": "Pyodide + DuckDB (own runtime)", "type": "web",
+  "description": "A web app that boots Pyodide itself, installs DuckDB and pandas, and runs analysis.py from the project." } }

@@ -1,0 +1,2 @@
+{ "project": { "name": "Streamlit data explorer", "type": "stlite",
+  "description": "Upload a CSV, filter, group and chart it: Streamlit and pandas running in the browser." } }
