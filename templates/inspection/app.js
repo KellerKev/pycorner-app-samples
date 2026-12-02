@@ -650,7 +650,7 @@ async function finish(button) {
 
 async function sendOne(summary) {
   try {
-    const row = await sdk.table("inspections").add(summary);
+    const row = await sdk.table("inspections").add(summary, { queue: false });   // this app keeps its own unsent reports
     await sdk.local.remove(`unsent-${summary.client_id}.json`);
     state.unsent = state.unsent.filter((u) => u.client_id !== summary.client_id);
     if (state.isEditor) state.shared.unshift(row);

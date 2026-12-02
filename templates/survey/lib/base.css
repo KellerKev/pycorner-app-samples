@@ -135,6 +135,9 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
   background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: .35rem .5rem .35rem .9rem;
   font-size: .8rem; color: var(--muted); box-shadow: var(--shadow); }
 .demo-note button { border: 0; background: none; color: inherit; font-size: 1rem; cursor: pointer; line-height: 1; }
+.outbox-note { position: fixed; left: .75rem; bottom: .75rem; z-index: 40; max-width: min(92vw, 360px);
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  color: var(--text); border-radius: var(--radius-sm); padding: .45rem .8rem; font-size: .82rem; box-shadow: var(--shadow); }
 
 @media (max-width: 600px) {
   .container { padding: 1rem .9rem 2.5rem; }
@@ -143,6 +146,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f6; --border: #d1d5db; --text: #000; --muted: #374151;
           --faint: #6b7280; --accent-text: var(--accent); --shadow: none; color-scheme: light; }
-  .app-header, .demo-note, .toasts, .no-print { display: none !important; }
+  .app-header, .demo-note, .outbox-note, .toasts, .no-print { display: none !important; }
   body { background: #fff; color: #000; }
 }

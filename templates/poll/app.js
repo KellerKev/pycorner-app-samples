@@ -23,6 +23,7 @@ const embedded = params.get("embed") === "1";
 
 const DEFAULT_TEXTS = {
   vote_tab: "Vote", results_tab: "Results", manage_tab: "Manage", vote: "Vote", sending: "Sending…",
+  vote_queued: "You are offline: your vote is saved and counted as soon as there is a connection.",
   choose_one: "Choose one answer", choose_many: "Choose one or more answers", thanks: "Thank you, your vote is in.",
   already: "You have voted in this poll.", closed: "Voting has closed.", no_poll: "No poll is open right now.",
   waiting: "This page updates by itself when the next poll starts.", votes: "{n} votes", one_vote: "1 vote",
@@ -293,11 +294,12 @@ async function vote() {
   button.disabled = true;
   button.textContent = T.sending;
   try {
-    await votesTable.add({ poll: poll.id, round: roundOf(poll), choices });
+    const row = await votesTable.add({ poll: poll.id, round: roundOf(poll), choices });
     rememberVote(poll, choices);
     state.picked = [];
     state.sending = false;
-    await refresh();
+    if (row?.queued) { toast(T.vote_queued); render(); }
+    else await refresh();
   } catch (err) {
     state.sending = false;
     button.disabled = false;

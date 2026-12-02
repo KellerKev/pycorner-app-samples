@@ -64,7 +64,7 @@ function table(name) {
       return { count: rows.length, limit, full: limit != null && rows.length >= limit, signed_in: signedIn,
                can: { add: allowed(rule, "add"), read: allowed(rule, "read"), change: allowed(rule, "change") } };
     },
-    async add(data) {
+    async add(data, _options = {}) {
       const rule = await ruleOf();
       if (!allowed(rule, "add")) throw new SdkError(403, "You can't add here.");
       if (!data || typeof data !== "object" || Array.isArray(data)) throw new SdkError(400, "A row is an object.");
@@ -105,7 +105,7 @@ function table(name) {
       if (!row) throw new SdkError(404, "That row is gone.");
       return shape(row);
     },
-    async update(id, patch) {
+    async update(id, patch, _options = {}) {
       const rule = await ruleOf();
       const rows = load(name);
       const row = rows.find((r) => r.id === id);
@@ -116,7 +116,7 @@ function table(name) {
       keep(name, rows);
       return shape(row);
     },
-    async remove(id) {
+    async remove(id, _options = {}) {
       const rule = await ruleOf();
       const rows = load(name);
       const row = rows.find((r) => r.id === id);
@@ -125,8 +125,34 @@ function table(name) {
       keep(name, rows.filter((r) => r.id !== id));
       return true;
     },
+    /** The changes feed, simplified: every row, every time (the copy starts again). */
+    async changes() {
+      const { rows } = await this.list({ limit: 1e9 });
+      return { changes: rows.map((r, i) => ({ ...r, seq: i + 1 })), seq: rows.length, more: false, reset: true };
+    },
+    /** A copy kept in sync: here it re-reads this browser's rows after every change. */
+    async mirror({ onChange } = {}) {
+      const t = this;
+      const fns = new Set(onChange ? [onChange] : []);
+      let rows = (await t.list({ limit: 1e9 })).rows;
+      const copy = {
+        get rows() { return rows; },
+        online: true,
+        get: (id) => rows.find((r) => r.id === id) || null,
+        on(fn) { fns.add(fn); return () => fns.delete(fn); },
+        async refresh() { rows = (await t.list({ limit: 1e9 })).rows; for (const fn of fns) fn(rows); },
+        async add(data) { const r = await t.add(data); await copy.refresh(); return r; },
+        async update(id, patch) { const r = await t.update(id, patch); await copy.refresh(); return r; },
+        async remove(id) { const r = await t.remove(id); await copy.refresh(); return r; },
+        close() { fns.clear(); },
+      };
+      return copy;
+    },
   };
 }
+
+// In demo mode nothing has to wait for a connection.
+const outbox = { pending: async () => 0, flush: async () => {}, on: () => () => {} };
 
 // ─── browser storage (OPFS, or memory where the browser has none) ───────────
 
@@ -204,4 +230,4 @@ const files = {
   async write() { throw new SdkError(403, "Saving the app's own files works in the editor on the platform."); },
 };
 
-export default { demo: true, token: "", canEdit: viewer === "editor", signedIn, settings, table, local, ai, files, SdkError };
+export default { demo: true, token: "", canEdit: viewer === "editor", signedIn, settings, table, outbox, local, ai, files, SdkError };

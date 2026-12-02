@@ -140,3 +140,6 @@ label.inline input { width: auto; padding: .35rem .5rem; }
 }
 @media (hover: none) { .enter-hint { display: none; } }
 .summary-head .badge { white-space: nowrap; flex: none; }
+.banner { display: flex; gap: .6rem; align-items: center; padding: .7rem .9rem; border-radius: var(--radius-sm); margin: 0 0 1rem;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border)); font-size: .92rem; }
+.banner.warn { background: color-mix(in srgb, var(--warn) 12%, var(--surface)); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }

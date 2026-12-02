@@ -16,7 +16,8 @@ const DEFAULT_TEXTS = {
   question_of: "Question {n} of {total}", questions_count: "{n} questions", required_mark: "Required",
   required: "Please answer this question.", invalid_email: "Please enter a valid e-mail address.",
   nothing_answered: "Please answer at least one question.",
-  send_failed: "Your answers could not be sent. Please try again.", closed: "This form is not taking answers right now.", full: "This form has all the answers it can take. Thank you for your interest.",
+  send_failed: "Your answers could not be sent. Please try again.",
+  queued: "You are offline: your answers are saved on this device and sent as soon as there is a connection. Keep this page open, or open it again later.", closed: "This form is not taking answers right now.", full: "This form has all the answers it can take. Thank you for your interest.",
   enter_hint: "Press Enter to continue", nps_low: "Not at all likely", nps_high: "Extremely likely",
   rating_labels: ["Poor", "Fair", "Good", "Very good", "Excellent"],
 };
@@ -166,7 +167,7 @@ function renderThanks() {
     <section class="card thanks">
       <div class="check" aria-hidden="true">✓</div>
       <h1>${esc(config.thanks.title)}</h1>
-      <div class="muted">${paragraphs(config.thanks.text)}</div>
+      ${state.queued ? `<p class="banner warn">${esc(T.queued)}</p>` : `<div class="muted">${paragraphs(config.thanks.text)}</div>`}
       ${config.thanks.allow_again !== false ? `<button type="button" class="btn" data-action="again">${esc(config.thanks.again)}</button>` : ""}
     </section>`;
   app.querySelector("[data-action=again]")?.addEventListener("click", () => {
@@ -347,8 +348,9 @@ async function send() {
   state.sendError = "";
   renderForm();
   try {
-    await responses.add(data);
+    const row = await responses.add(data);
     state.done = true;
+    state.queued = !!row?.queued;
   } catch (err) {
     if (err?.status === 409) { state.sendError = T.full; state.closed = true; }
     else { state.sendError = err?.status === 429 || err?.status === 413 ? "" : T.send_failed; showError(err); }

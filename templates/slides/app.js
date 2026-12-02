@@ -445,12 +445,13 @@ function updatePolls() {
 async function vote(id, option, label) {
   if (myVote(id) != null) { toast(t("already_voted", "You have already voted on this question.")); return; }
   try {
-    await votesTable.add({ poll: id, option, label: label.slice(0, 200) });
+    const row = await votesTable.add({ poll: id, option, label: label.slice(0, 200) });
     try { localStorage.setItem(votedKey(id), String(option)); } catch { /* storage off: the vote still counts */ }
     const arr = votes.get(id) || [];
     arr[option] = (arr[option] || 0) + 1;
     votes.set(id, arr);
     updatePolls();
+    if (row?.queued) { toast(t("vote_queued", "You are offline: your vote is saved and counted as soon as there is a connection.")); return; }
     toast(t("thanks_for_voting", "Thanks for voting!"));
     refreshVotes();
   } catch (err) { showError(err); }

@@ -83,6 +83,13 @@ await t.info()                                    // -> {count, limit, full, sig
 row = { id, data: {...}, created, updated, mine: bool, author: "Name" | null }
 ```
 
+Offline: `add`, `update` and `remove` keep what can't be sent and send it later (the row comes back
+with `queued: true`; say so on the screen). Use `add(data, { queue: false })` where the answer must
+be confirmed now (a seat). `sdk.outbox.on(fn)` reports "queued", "sent" and "failed"; lib/sdk-loader.js
+already shows a note while changes wait and a toast when one is refused. For lists people keep
+editing, `const copy = await t.mirror({ onChange })` keeps a synced copy (`copy.rows`,
+`copy.add/update/remove`, offline too). The demo SDK has the same calls (nothing waits there).
+
 `author` is only given to editors (people who may change the app). `mine` is true for rows the
 signed-in viewer added. A visitor who is not signed in has no rows of their own.
 

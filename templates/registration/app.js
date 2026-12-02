@@ -351,7 +351,7 @@ async function register() {
   state.sending = true; state.sendError = "";
   renderForm();
   try {
-    const row = await (kind === "waitlist" ? waitlist : attendees).add(data);
+    const row = await (kind === "waitlist" ? waitlist : attendees).add(data, { queue: false });   // a seat is confirmed now, or not
     state.done = { kind, row };
     state.becameFull = false;
   } catch (err) {
@@ -551,7 +551,7 @@ async function moveUp(id) {
   const row = state.waiting.find((r) => r.id === id);
   if (!row) return;
   try {
-    const added = await attendees.add({ ...row.data, moved_from_waitlist: new Date().toISOString() });
+    const added = await attendees.add({ ...row.data, moved_from_waitlist: new Date().toISOString() }, { queue: false });
     state.people.push(added);
     try {
       await waitlist.remove(id);
