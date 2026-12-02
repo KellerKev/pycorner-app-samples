@@ -1,0 +1,4 @@
+{
+  "polls": { "add": "editors", "read": "anyone", "change": "editors" },
+  "votes": { "add": "anyone", "read": "anyone", "change": "editors" }
+}

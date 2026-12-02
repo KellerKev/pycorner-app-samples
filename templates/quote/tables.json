@@ -1,0 +1,3 @@
+{
+  "quotes": { "add": "signed_in", "read": "own", "change": "editors" }
+}

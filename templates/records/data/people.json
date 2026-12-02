@@ -1,0 +1,86 @@
+[
+  {
+    "id": "p-01",
+    "name": "Alex Moreno",
+    "team": "Design",
+    "email": "alex.moreno@example.com",
+    "phone": "+1 555 0101 431"
+  },
+  {
+    "id": "p-02",
+    "name": "Robin Hale",
+    "team": "Engineering",
+    "email": "robin.hale@example.com",
+    "phone": "+1 555 0102 254"
+  },
+  {
+    "id": "p-03",
+    "name": "Sam Okafor",
+    "team": "Sales",
+    "email": "sam.okafor@example.com",
+    "phone": "+1 555 0103 504"
+  },
+  {
+    "id": "p-04",
+    "name": "Jordan Lindqvist",
+    "team": "Operations",
+    "email": "jordan.lindqvist@example.com",
+    "phone": "+1 555 0104 766"
+  },
+  {
+    "id": "p-05",
+    "name": "Kim Navarro",
+    "team": "Support",
+    "email": "kim.navarro@example.com",
+    "phone": "+1 555 0105 149"
+  },
+  {
+    "id": "p-06",
+    "name": "Taylor Brandt",
+    "team": "Engineering",
+    "email": "taylor.brandt@example.com",
+    "phone": "+1 555 0106 174"
+  },
+  {
+    "id": "p-07",
+    "name": "Morgan Ellis",
+    "team": "Design",
+    "email": "morgan.ellis@example.com",
+    "phone": "+1 555 0107 940"
+  },
+  {
+    "id": "p-08",
+    "name": "Casey Ferreira",
+    "team": "Sales",
+    "email": "casey.ferreira@example.com",
+    "phone": "+1 555 0108 648"
+  },
+  {
+    "id": "p-09",
+    "name": "Riley Novak",
+    "team": "Operations",
+    "email": "riley.novak@example.com",
+    "phone": "+1 555 0109 196"
+  },
+  {
+    "id": "p-10",
+    "name": "Jamie Kowalski",
+    "team": "Engineering",
+    "email": "jamie.kowalski@example.com",
+    "phone": "+1 555 0110 474"
+  },
+  {
+    "id": "p-11",
+    "name": "Avery Santos",
+    "team": "Support",
+    "email": "avery.santos@example.com",
+    "phone": "+1 555 0111 696"
+  },
+  {
+    "id": "p-12",
+    "name": "Quinn Hartmann",
+    "team": "Design",
+    "email": "quinn.hartmann@example.com",
+    "phone": "+1 555 0112 159"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "project": {
+    "name": "Inspection checklist",
+    "type": "web",
+    "description": "Site walks, vehicle checks and safety rounds on a phone, offline: OK / Not OK / N.A. per check, notes, photos, a signature, drafts that survive a reload, and a printable report; finished inspections go to a shared list for the team."
+  }
+}

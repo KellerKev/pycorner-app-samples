@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1f4b"/>
+      <stop offset=".45" stop-color="#5b3f8c"/>
+      <stop offset=".75" stop-color="#e0727a"/>
+      <stop offset="1" stop-color="#f6b56b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4d6"/>
+      <stop offset=".55" stop-color="#ffd38a"/>
+      <stop offset="1" stop-color="#ffb36b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a9e"/><stop offset="1" stop-color="#6b4687"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b3270"/><stop offset="1" stop-color="#352457"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22183d"/><stop offset="1" stop-color="#120c24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="180" cy="90" r="2"/><circle cx="340" cy="160" r="1.5"/><circle cx="520" cy="70" r="2.2"/>
+    <circle cx="760" cy="130" r="1.4"/><circle cx="980" cy="60" r="1.8"/><circle cx="1180" cy="150" r="1.5"/>
+    <circle cx="1390" cy="80" r="2"/><circle cx="1500" cy="190" r="1.3"/><circle cx="90" cy="230" r="1.2"/>
+  </g>
+  <circle cx="1060" cy="560" r="260" fill="url(#sun)"/>
+  <circle cx="1060" cy="560" r="96" fill="#fff1cf"/>
+  <path d="M0 600 L180 520 L320 570 L470 470 L640 560 L820 500 L980 575 L1150 480 L1320 560 L1480 505 L1600 540 V900 H0 Z" fill="url(#far)" opacity=".9"/>
+  <path d="M0 690 L150 620 L300 660 L430 590 L600 670 L760 610 L930 690 L1080 620 L1250 680 L1420 615 L1600 660 V900 H0 Z" fill="url(#mid)"/>
+  <path d="M0 780 L210 720 L380 760 L560 700 L760 770 L950 730 L1140 790 L1330 735 L1600 780 V900 H0 Z" fill="url(#near)"/>
+  <path d="M0 900 V840 C300 815 520 860 800 838 C1080 816 1300 852 1600 830 V900 Z" fill="#0b0718"/>
+</svg>

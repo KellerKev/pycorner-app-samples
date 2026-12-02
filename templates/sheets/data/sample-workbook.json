@@ -1,0 +1,322 @@
+{
+ "name": "Household budget (sample)",
+ "sheets": [
+  {
+   "name": "Budget",
+   "rows": 50,
+   "cols": 26,
+   "cells": {
+    "A1": {
+     "v": "Category",
+     "b": 1
+    },
+    "B1": {
+     "v": "Planned",
+     "b": 1,
+     "a": "right"
+    },
+    "C1": {
+     "v": "Actual",
+     "b": 1,
+     "a": "right"
+    },
+    "D1": {
+     "v": "Difference",
+     "b": 1,
+     "a": "right"
+    },
+    "E1": {
+     "v": "% of plan",
+     "b": 1,
+     "a": "right"
+    },
+    "A2": {
+     "v": "Rent"
+    },
+    "B2": {
+     "v": "1200",
+     "f": "currency"
+    },
+    "C2": {
+     "v": "1200",
+     "f": "currency"
+    },
+    "D2": {
+     "v": "=C2-B2",
+     "f": "currency"
+    },
+    "E2": {
+     "v": "=IF(B2=0,\"\",C2/B2)",
+     "f": "percent"
+    },
+    "A3": {
+     "v": "Utilities"
+    },
+    "B3": {
+     "v": "180",
+     "f": "currency"
+    },
+    "C3": {
+     "v": "164.5",
+     "f": "currency"
+    },
+    "D3": {
+     "v": "=C3-B3",
+     "f": "currency"
+    },
+    "E3": {
+     "v": "=IF(B3=0,\"\",C3/B3)",
+     "f": "percent"
+    },
+    "A4": {
+     "v": "Groceries"
+    },
+    "B4": {
+     "v": "450",
+     "f": "currency"
+    },
+    "C4": {
+     "v": "512.3",
+     "f": "currency"
+    },
+    "D4": {
+     "v": "=C4-B4",
+     "f": "currency"
+    },
+    "E4": {
+     "v": "=IF(B4=0,\"\",C4/B4)",
+     "f": "percent"
+    },
+    "A5": {
+     "v": "Transport"
+    },
+    "B5": {
+     "v": "120",
+     "f": "currency"
+    },
+    "C5": {
+     "v": "96",
+     "f": "currency"
+    },
+    "D5": {
+     "v": "=C5-B5",
+     "f": "currency"
+    },
+    "E5": {
+     "v": "=IF(B5=0,\"\",C5/B5)",
+     "f": "percent"
+    },
+    "A6": {
+     "v": "Phone & internet"
+    },
+    "B6": {
+     "v": "60",
+     "f": "currency"
+    },
+    "C6": {
+     "v": "60",
+     "f": "currency"
+    },
+    "D6": {
+     "v": "=C6-B6",
+     "f": "currency"
+    },
+    "E6": {
+     "v": "=IF(B6=0,\"\",C6/B6)",
+     "f": "percent"
+    },
+    "A7": {
+     "v": "Insurance"
+    },
+    "B7": {
+     "v": "95",
+     "f": "currency"
+    },
+    "C7": {
+     "v": "95",
+     "f": "currency"
+    },
+    "D7": {
+     "v": "=C7-B7",
+     "f": "currency"
+    },
+    "E7": {
+     "v": "=IF(B7=0,\"\",C7/B7)",
+     "f": "percent"
+    },
+    "A8": {
+     "v": "Leisure"
+    },
+    "B8": {
+     "v": "200",
+     "f": "currency"
+    },
+    "C8": {
+     "v": "238.9",
+     "f": "currency"
+    },
+    "D8": {
+     "v": "=C8-B8",
+     "f": "currency"
+    },
+    "E8": {
+     "v": "=IF(B8=0,\"\",C8/B8)",
+     "f": "percent"
+    },
+    "A9": {
+     "v": "Savings"
+    },
+    "B9": {
+     "v": "300",
+     "f": "currency"
+    },
+    "C9": {
+     "v": "300",
+     "f": "currency"
+    },
+    "D9": {
+     "v": "=C9-B9",
+     "f": "currency"
+    },
+    "E9": {
+     "v": "=IF(B9=0,\"\",C9/B9)",
+     "f": "percent"
+    },
+    "A11": {
+     "v": "Total",
+     "b": 1
+    },
+    "B11": {
+     "v": "=SUM(B2:B9)",
+     "f": "currency",
+     "b": 1
+    },
+    "C11": {
+     "v": "=SUM(C2:C9)",
+     "f": "currency",
+     "b": 1
+    },
+    "D11": {
+     "v": "=C11-B11",
+     "f": "currency",
+     "b": 1
+    },
+    "E11": {
+     "v": "=C11/B11",
+     "f": "percent",
+     "b": 1
+    },
+    "A13": {
+     "v": "Income"
+    },
+    "B13": {
+     "v": "='Income sources'!B6",
+     "f": "currency"
+    },
+    "A14": {
+     "v": "Left over",
+     "b": 1
+    },
+    "B14": {
+     "v": "=B13-C11",
+     "f": "currency",
+     "b": 1
+    },
+    "A15": {
+     "v": "Status"
+    },
+    "B15": {
+     "v": "=IF(B14>=0,\"On track\",\"Over budget\")"
+    },
+    "A16": {
+     "v": "Over plan"
+    },
+    "B16": {
+     "v": "=COUNTIF(D2:D9,\">0\")&\" categories\""
+    },
+    "A17": {
+     "v": "Spent on food"
+    },
+    "B17": {
+     "v": "=VLOOKUP(\"Groceries\",A2:C9,3,FALSE)",
+     "f": "currency"
+    },
+    "A19": {
+     "v": "Updated"
+    },
+    "B19": {
+     "v": "=TODAY()",
+     "f": "date"
+    }
+   },
+   "widths": {
+    "0": 150,
+    "1": 110,
+    "2": 110,
+    "3": 110,
+    "4": 96
+   },
+   "chart": {
+    "range": "A1:C9",
+    "type": "bar"
+   }
+  },
+  {
+   "name": "Income sources",
+   "rows": 50,
+   "cols": 26,
+   "cells": {
+    "A1": {
+     "v": "Source",
+     "b": 1
+    },
+    "B1": {
+     "v": "Amount",
+     "b": 1,
+     "a": "right"
+    },
+    "A2": {
+     "v": "Salary"
+    },
+    "B2": {
+     "v": "3200",
+     "f": "currency"
+    },
+    "A3": {
+     "v": "Side project"
+    },
+    "B3": {
+     "v": "450",
+     "f": "currency"
+    },
+    "A4": {
+     "v": "Interest"
+    },
+    "B4": {
+     "v": "12.4",
+     "f": "currency"
+    },
+    "A6": {
+     "v": "Total",
+     "b": 1
+    },
+    "B6": {
+     "v": "=SUM(B2:B4)",
+     "f": "currency",
+     "b": 1
+    },
+    "A8": {
+     "v": "Share of salary"
+    },
+    "B8": {
+     "v": "=B2/B6",
+     "f": "percent"
+    }
+   },
+   "widths": {
+    "0": 150,
+    "1": 110
+   }
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="lib/quill.snow.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/quill.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" data-brand-logo alt="" hidden>
+    <span class="name" data-brand-name>Docs</span>
+
+    <!-- shown while a document is open -->
+    <button id="backBtn" class="btn ghost small icon-btn editor-only" type="button" title="All documents" aria-label="All documents" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+    </button>
+    <input id="docTitle" class="doc-title editor-only" type="text" aria-label="Document title" autocomplete="off" hidden>
+    <span id="saveState" class="save-state editor-only" role="status" aria-live="polite" hidden></span>
+    <span class="spacer"></span>
+
+    <div class="menu editor-only" hidden>
+      <button id="aiBtn" class="btn small" type="button" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 11.6 7l4.4 1.6-4.4 1.6L10 14.7 8.4 10.2 4 8.6 8.4 7zM15.5 13l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+        <span class="label">AI help</span>
+      </button>
+      <div class="menu-pop" role="menu" hidden id="aiMenu">
+        <p class="menu-note" id="aiNote" hidden></p>
+        <p class="menu-head" id="aiScope">On the whole document</p>
+        <button type="button" role="menuitem" data-ai="summarise">Summarise</button>
+        <button type="button" role="menuitem" data-ai="shorter">Make it shorter</button>
+        <button type="button" role="menuitem" data-ai="grammar">Fix spelling and grammar</button>
+        <hr>
+        <p class="menu-head">Translate into</p>
+        <div id="aiLanguages"></div>
+      </div>
+    </div>
+
+    <div class="menu editor-only" hidden>
+      <button id="fileBtn" class="btn small" type="button" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z M12 2.5v3h3"/></svg><span class="label">File</span>
+      </button>
+      <div class="menu-pop" role="menu" hidden>
+        <button type="button" role="menuitem" data-act="new">New document</button>
+        <button type="button" role="menuitem" data-act="duplicate">Make a copy</button>
+        <button type="button" role="menuitem" data-act="import">Import .docx, .md, .txt or .html…</button>
+        <hr>
+        <button type="button" role="menuitem" data-act="html">Download as .html</button>
+        <button type="button" role="menuitem" data-act="md">Download as Markdown (.md)</button>
+        <button type="button" role="menuitem" data-act="txt">Download as plain text (.txt)</button>
+        <button type="button" role="menuitem" data-act="print">Print or save as PDF</button>
+        <hr>
+        <button type="button" role="menuitem" data-act="shortcuts">Keyboard shortcuts</button>
+        <button type="button" role="menuitem" data-act="delete" class="danger">Delete document</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- the document list -->
+  <main id="listView" class="list-scroll" hidden>
+   <div class="container list-view">
+    <div class="list-head">
+      <div>
+        <h1 id="listTitle">Documents</h1>
+        <p class="muted small" id="storageNote"></p>
+      </div>
+      <div class="row">
+        <button id="importBtn" class="btn" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16.5h12"/></svg>Import
+        </button>
+        <button id="newBtn" class="btn primary" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span id="newLabel">New document</span>
+        </button>
+      </div>
+    </div>
+    <label class="sr-only" for="search">Search by title</label>
+    <input id="search" type="search" placeholder="Search by title" autocomplete="off">
+    <div id="docList" class="doc-list" aria-live="polite"></div>
+   </div>
+  </main>
+
+  <!-- the editor -->
+  <div id="editorView" class="editor-view" hidden>
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Formatting">
+      <span class="ql-formats">
+        <button type="button" class="ql-undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 18 18"><path class="ql-stroke" d="M6.5 4 3 7.5 6.5 11M3.5 7.5h7a4 4 0 0 1 0 8H9"/></svg></button>
+        <button type="button" class="ql-redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 18 18"><path class="ql-stroke" d="M11.5 4 15 7.5 11.5 11M14.5 7.5h-7a4 4 0 0 0 0 8H9"/></svg></button>
+      </span>
+      <span class="ql-formats">
+        <select class="ql-header" title="Text style" aria-label="Text style">
+          <option selected>Normal text</option>
+          <option value="1">Heading 1</option>
+          <option value="2">Heading 2</option>
+          <option value="3">Heading 3</option>
+        </select>
+      </span>
+      <span class="ql-formats">
+        <button type="button" class="ql-bold" title="Bold (Ctrl+B)" aria-label="Bold"></button>
+        <button type="button" class="ql-italic" title="Italic (Ctrl+I)" aria-label="Italic"></button>
+        <button type="button" class="ql-underline" title="Underline (Ctrl+U)" aria-label="Underline"></button>
+        <button type="button" class="ql-strike" title="Strikethrough (Ctrl+Shift+X)" aria-label="Strikethrough"></button>
+        <button type="button" class="ql-code" title="Inline code (Ctrl+E)" aria-label="Inline code"></button>
+      </span>
+      <span class="ql-formats">
+        <button type="button" class="ql-link" title="Link (Ctrl+K)" aria-label="Link"></button>
+        <button type="button" class="ql-blockquote" title="Quote" aria-label="Quote"></button>
+        <button type="button" class="ql-code-block" title="Code block" aria-label="Code block"></button>
+      </span>
+      <span class="ql-formats">
+        <button type="button" class="ql-list" value="bullet" title="Bulleted list (Ctrl+Shift+8)" aria-label="Bulleted list"></button>
+        <button type="button" class="ql-list" value="ordered" title="Numbered list (Ctrl+Shift+7)" aria-label="Numbered list"></button>
+        <button type="button" class="ql-list" value="check" title="Checklist (Ctrl+Shift+9)" aria-label="Checklist"></button>
+        <button type="button" class="ql-indent" value="-1" title="Decrease indent" aria-label="Decrease indent"></button>
+        <button type="button" class="ql-indent" value="+1" title="Increase indent" aria-label="Increase indent"></button>
+      </span>
+      <span class="ql-formats">
+        <select class="ql-align" title="Alignment" aria-label="Alignment">
+          <option selected></option><option value="center"></option><option value="right"></option><option value="justify"></option>
+        </select>
+      </span>
+      <span class="ql-formats">
+        <button type="button" class="ql-image" title="Picture" aria-label="Insert a picture"></button>
+        <button type="button" class="ql-table-menu" title="Table" aria-label="Table" aria-haspopup="menu">
+          <svg viewBox="0 0 18 18"><rect class="ql-stroke" x="2.5" y="3" width="13" height="12" rx="1.5"/><path class="ql-stroke" d="M2.5 7h13M2.5 11h13M7 7v8M11 7v8"/></svg>
+        </button>
+        <button type="button" class="ql-clean" title="Clear formatting" aria-label="Clear formatting"></button>
+      </span>
+    </div>
+    <div class="menu-pop table-pop" id="tableMenu" role="menu" hidden>
+      <button type="button" role="menuitem" data-table="insert">Insert a table (3 × 3)</button>
+      <hr>
+      <button type="button" role="menuitem" data-table="rowAbove" data-in-table>Add a row above</button>
+      <button type="button" role="menuitem" data-table="rowBelow" data-in-table>Add a row below</button>
+      <button type="button" role="menuitem" data-table="colLeft" data-in-table>Add a column left</button>
+      <button type="button" role="menuitem" data-table="colRight" data-in-table>Add a column right</button>
+      <hr>
+      <button type="button" role="menuitem" data-table="delRow" data-in-table>Delete the row</button>
+      <button type="button" role="menuitem" data-table="delCol" data-in-table>Delete the column</button>
+      <button type="button" role="menuitem" data-table="delTable" data-in-table class="danger">Delete the table</button>
+    </div>
+    <div id="banner" class="banner" role="alert" hidden></div>
+    <div class="page-scroll" id="pageScroll">
+      <article class="page">
+        <h1 class="print-title" id="printTitle"></h1>
+        <div id="editor"></div>
+      </article>
+      <p class="page-foot" id="wordCount" aria-live="off"></p>
+    </div>
+  </div>
+
+  <!-- the AI result -->
+  <dialog id="aiDlg" class="dlg wide" aria-labelledby="aiTitle">
+    <div class="dlg-head">
+      <h2 id="aiTitle">AI help</h2>
+      <button type="button" class="btn ghost small icon" data-close aria-label="Close">×</button>
+    </div>
+    <div id="aiResult" class="ai-result"></div>
+    <div class="row end ai-actions">
+      <button type="button" class="btn" id="aiCopy">Copy</button>
+      <button type="button" class="btn" id="aiInsert">Insert below</button>
+      <button type="button" class="btn primary" id="aiReplace">Replace</button>
+    </div>
+  </dialog>
+
+  <dialog id="askDlg" class="dlg" aria-labelledby="askTitle">
+    <form method="dialog">
+      <h2 id="askTitle"></h2>
+      <p id="askText" class="muted"></p>
+      <div id="askField" class="field"><label for="askInput" id="askLabel"></label><input id="askInput" type="text" autocomplete="off"></div>
+      <div class="row end">
+        <button type="submit" value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button type="submit" value="ok" class="btn primary" id="askOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="keysDlg" class="dlg wide" aria-labelledby="keysTitle">
+    <div class="dlg-head">
+      <h2 id="keysTitle">Keyboard shortcuts</h2>
+      <button type="button" class="btn ghost small icon" data-close aria-label="Close">×</button>
+    </div>
+    <div id="keysBody" class="table-wrap"></div>
+  </dialog>
+
+  <input type="file" id="importPick" accept=".docx,.md,.markdown,.txt,.html,.htm" hidden>
+  <input type="file" id="imagePick" accept="image/*" hidden>
+</body>
+</html>

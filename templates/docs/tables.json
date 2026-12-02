@@ -1,0 +1,4 @@
+{
+  "docs":      { "add": "signed_in", "read": "signed_in", "change": "own" },
+  "doc_parts": { "add": "signed_in", "read": "signed_in", "change": "own" }
+}

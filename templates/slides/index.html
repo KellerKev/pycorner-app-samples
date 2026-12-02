@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slides</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/markdown-it.min.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Print mode bar (?print-pdf) -->
+  <div class="print-bar no-print" id="print-bar" hidden>
+    <span data-text="print_hint">One slide per page.</span>
+    <span class="spacer"></span>
+    <button type="button" class="btn primary small" id="print-now" data-text="print_now">Print</button>
+    <a class="btn small" id="print-back" data-text="back" href="./">Back to the slides</a>
+  </div>
+
+  <!-- The presentation (normal view) -->
+  <header class="app-header deck-header" id="header">
+    <img class="logo" data-brand-logo hidden alt="">
+    <span class="name" data-brand-name>Slides</span>
+    <span class="deck-title" id="deck-title"></span>
+    <button type="button" class="badge accent local-chip" id="local-chip" hidden></button>
+    <span class="spacer"></span>
+    <nav class="toolbar" aria-label="Deck">
+      <button type="button" class="btn ghost small" id="btn-overview" data-text="overview" title="o">Overview</button>
+      <button type="button" class="btn ghost small hide-phone" id="btn-speaker" data-text="speaker" title="s">Speaker view</button>
+      <button type="button" class="btn ghost small" id="btn-edit" data-text="edit" aria-pressed="false">Edit</button>
+      <div class="menu-wrap">
+        <button type="button" class="btn ghost small" id="btn-more" aria-haspopup="menu" aria-expanded="false" aria-label="More">⋯</button>
+        <div class="menu card" id="menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="m-download" data-text="download">Download .md</button>
+          <button type="button" role="menuitem" id="m-open" data-text="open_file">Open a .md file</button>
+          <button type="button" role="menuitem" id="m-print" data-text="print">Print / save as PDF</button>
+          <button type="button" role="menuitem" id="m-speaker" class="show-phone" data-text="speaker">Speaker view</button>
+          <button type="button" role="menuitem" id="m-revert" data-text="use_app_deck" hidden>Use the app's deck</button>
+          <button type="button" role="menuitem" id="m-keys" data-text="shortcuts">Keyboard shortcuts</button>
+        </div>
+      </div>
+      <button type="button" class="btn primary small" id="btn-present" title="f"><span aria-hidden="true">▶</span> <span data-text="present">Present</span></button>
+    </nav>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section class="stage" id="stage" aria-roledescription="carousel" aria-label="Slides">
+      <div class="viewport" id="viewport">
+        <div class="slides" id="slides"></div>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+      </div>
+      <div class="navbar" id="navbar">
+        <button type="button" class="btn ghost small" id="prev" aria-label="Previous slide">‹</button>
+        <span class="counter" id="counter" aria-live="polite"></span>
+        <button type="button" class="btn ghost small" id="next" aria-label="Next slide">›</button>
+      </div>
+      <div class="audience" id="audience" hidden></div>
+    </section>
+
+    <aside class="editor" id="editor" hidden aria-label="Edit the deck">
+      <div class="editor-bar">
+        <button type="button" class="btn primary small" id="e-save" data-text="save_to_app" hidden>Save into the app</button>
+        <button type="button" class="btn small" id="e-download" data-text="download">Download .md</button>
+        <button type="button" class="btn small" id="e-open" data-text="open_file">Open a .md file</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost small" id="e-close" aria-label="Close">✕</button>
+      </div>
+      <p class="editor-hint small" id="e-hint" data-text="editor_hint"></p>
+      <label for="source" class="sr-only">Markdown</label>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <p class="editor-status small" id="e-status" role="status"></p>
+    </aside>
+  </main>
+
+  <!-- Overview of every slide -->
+  <div class="overview" id="overview" hidden role="dialog" aria-label="Overview">
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <!-- Shortcuts -->
+  <div class="dialog-backdrop" id="keys" hidden>
+    <div class="card dialog" role="dialog" aria-labelledby="keys-title">
+      <h2 id="keys-title" data-text="shortcuts">Keyboard shortcuts</h2>
+      <table class="keys-table">
+        <tr><td><kbd>→</kbd> <kbd>space</kbd> <kbd>PgDn</kbd></td><td data-text="next">Next slide</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>PgUp</kbd></td><td data-text="previous">Previous slide</td></tr>
+        <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td data-text="first_last">First / last slide</td></tr>
+        <tr><td><kbd>o</kbd></td><td data-text="overview">Overview</td></tr>
+        <tr><td><kbd>f</kbd></td><td data-text="present">Present</td></tr>
+        <tr><td><kbd>s</kbd></td><td data-text="speaker">Speaker view</td></tr>
+        <tr><td><kbd>e</kbd></td><td data-text="edit">Edit</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td data-text="close">Close</td></tr>
+      </table>
+      <button type="button" class="btn block" id="keys-close" data-text="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Speaker view (?speaker) -->
+  <div class="speaker" id="speaker" hidden>
+    <header class="speaker-bar">
+      <span class="clock" id="sp-clock"></span>
+      <span class="timer" id="sp-timer">00:00</span>
+      <button type="button" class="btn small" id="sp-toggle" data-text="timer_pause">Pause</button>
+      <button type="button" class="btn ghost small" id="sp-reset" data-text="timer_reset">Reset</button>
+      <span class="spacer"></span>
+      <span class="sp-count" id="sp-count"></span>
+    </header>
+    <div class="speaker-body">
+      <div class="sp-current"><div class="sp-frame" id="sp-current"></div></div>
+      <div class="sp-side">
+        <div class="sp-label" data-text="next_slide">Next</div>
+        <div class="sp-next"><div class="sp-frame" id="sp-next"></div></div>
+        <div class="sp-label" data-text="notes">Notes</div>
+        <div class="sp-notes" id="sp-notes"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+{
+  "inspections": { "add": "signed_in", "read": "editors", "change": "editors" }
+}

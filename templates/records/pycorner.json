@@ -1,0 +1,7 @@
+{
+  "project": {
+    "name": "Records",
+    "type": "web",
+    "description": "A small database for teams: tables, fields, links between tables, views, import from Excel and CSV, reports. Defined by records.json."
+  }
+}

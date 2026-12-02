@@ -1,0 +1,90 @@
+{
+  "title": "Workshop feedback",
+  "logo": "",
+  "accent": "#4f46e5",
+
+  "layout": "one-per-screen",
+
+  "intro": {
+    "title": "How was the workshop?",
+    "text": "Thank you for joining us. Your answers help us make the next session better.\nIt takes about two minutes, and you can skip the questions that are not marked as required.",
+    "button": "Start"
+  },
+
+  "thanks": {
+    "title": "Thank you!",
+    "text": "Your answers have been sent. We read every one of them.",
+    "again": "Send another answer",
+    "allow_again": true
+  },
+
+  "questions": [
+    {
+      "id": "overall",
+      "type": "rating",
+      "label": "How would you rate the workshop overall?",
+      "help": "1 star is poor, 5 stars is excellent.",
+      "required": true
+    },
+    {
+      "id": "most_useful",
+      "type": "choice",
+      "label": "Which part was the most useful?",
+      "help": "",
+      "required": true,
+      "options": ["The opening talk", "The hands-on exercises", "The group discussion", "The Q&A at the end"]
+    },
+    {
+      "id": "next_topics",
+      "type": "multi",
+      "label": "Which topics would you like next time?",
+      "help": "Pick as many as you like.",
+      "required": false,
+      "options": ["Getting started", "Advanced tips", "Working in teams", "Real-world examples", "Tools and templates"]
+    },
+    {
+      "id": "recommend",
+      "type": "nps",
+      "label": "How likely are you to recommend this workshop to a colleague?",
+      "help": "0 is not at all likely, 10 is extremely likely.",
+      "required": true
+    },
+    {
+      "id": "improve",
+      "type": "longtext",
+      "label": "What could we do better?",
+      "help": "Anything at all: pace, room, materials, snacks.",
+      "required": false
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Your e-mail address, if you would like a reply",
+      "help": "Optional. We only use it to answer you.",
+      "required": false
+    }
+  ],
+
+  "texts": {
+    "form": "Form",
+    "results": "Results",
+    "start": "Start",
+    "next": "Next",
+    "back": "Back",
+    "send": "Send",
+    "sending": "Sending…",
+    "question_of": "Question {n} of {total}",
+    "questions_count": "{n} questions",
+    "required_mark": "Required",
+    "required": "Please answer this question.",
+    "invalid_email": "Please enter a valid e-mail address, like name@example.com.",
+    "nothing_answered": "Please answer at least one question.",
+    "send_failed": "Your answers could not be sent. Please check your connection and try again.",
+    "closed": "This form is not taking answers right now.",
+    "full": "This form has all the answers it can take. Thank you for your interest.",
+    "enter_hint": "Press Enter to continue",
+    "nps_low": "Not at all likely",
+    "nps_high": "Extremely likely",
+    "rating_labels": ["Poor", "Fair", "Good", "Very good", "Excellent"]
+  }
+}

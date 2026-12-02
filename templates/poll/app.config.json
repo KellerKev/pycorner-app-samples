@@ -1,0 +1,34 @@
+{
+  "title": "Live poll",
+  "logo": "",
+  "accent": "#7c3aed",
+
+  "show_results_after_vote": true,
+  "refresh_seconds": 3,
+
+  "sample_poll": {
+    "question": "Which session would you like next?",
+    "options": ["A hands-on lab", "A deep-dive talk", "An open Q&A", "A longer coffee break"],
+    "multiple": false
+  },
+
+  "texts": {
+    "vote_tab": "Vote",
+    "results_tab": "Results",
+    "manage_tab": "Manage",
+    "vote": "Vote",
+    "sending": "Sending…",
+    "choose_one": "Choose one answer",
+    "choose_many": "Choose one or more answers",
+    "thanks": "Thank you, your vote is in.",
+    "already": "You have voted in this poll.",
+    "closed": "Voting has closed.",
+    "no_poll": "No poll is open right now.",
+    "waiting": "This page updates by itself when the next poll starts.",
+    "votes": "{n} votes",
+    "one_vote": "1 vote",
+    "scan": "Scan to vote",
+    "live": "Live",
+    "vote_failed": "Your vote could not be sent. Please try again."
+  }
+}

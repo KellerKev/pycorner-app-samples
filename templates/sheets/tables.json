@@ -1,0 +1,4 @@
+{
+  "workbooks": { "add": "signed_in", "read": "signed_in", "change": "own" },
+  "sheets":    { "add": "signed_in", "read": "signed_in", "change": "own" }
+}

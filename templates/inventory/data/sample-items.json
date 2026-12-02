@@ -1,0 +1,17 @@
+[
+  { "name": "Laptop 14", "sku": "EL-1001", "category": "Electronics", "location": "Main store", "quantity": 6, "min_quantity": 2, "unit": "pcs", "notes": "Spare laptops for new starters" },
+  { "name": "USB-C charger 65 W", "sku": "EL-1002", "category": "Electronics", "location": "Main store", "quantity": 3, "min_quantity": 4, "unit": "pcs", "notes": "" },
+  { "name": "HDMI cable 2 m", "sku": "EL-1003", "category": "Electronics", "location": "Room 2", "quantity": 14, "min_quantity": 5, "unit": "pcs", "notes": "" },
+  { "name": "Wireless mouse", "sku": "EL-1004", "category": "Electronics", "location": "Main store", "quantity": 9, "min_quantity": 3, "unit": "pcs", "notes": "" },
+  { "name": "Office chair", "sku": "FU-2001", "category": "Furniture", "location": "Room 2", "quantity": 4, "min_quantity": 1, "unit": "pcs", "notes": "Black, adjustable" },
+  { "name": "Folding table", "sku": "FU-2002", "category": "Furniture", "location": "Room 2", "quantity": 2, "min_quantity": 2, "unit": "pcs", "notes": "For events" },
+  { "name": "Cordless drill", "sku": "TO-3001", "category": "Tools", "location": "Workshop", "quantity": 2, "min_quantity": 1, "unit": "pcs", "notes": "Two batteries each" },
+  { "name": "Screwdriver set", "sku": "TO-3002", "category": "Tools", "location": "Van 1", "quantity": 2, "min_quantity": 1, "unit": "box", "notes": "" },
+  { "name": "Extension lead 10 m", "sku": "TO-3003", "category": "Tools", "location": "Workshop", "quantity": 5, "min_quantity": 2, "unit": "pcs", "notes": "" },
+  { "name": "Printer paper A4", "sku": "OF-4001", "category": "Office supplies", "location": "Main store", "quantity": 18, "min_quantity": 10, "unit": "pack", "notes": "500 sheets per pack" },
+  { "name": "Ballpoint pens", "sku": "OF-4002", "category": "Office supplies", "location": "Main store", "quantity": 2, "min_quantity": 3, "unit": "box", "notes": "" },
+  { "name": "Safety gloves", "sku": "SA-5001", "category": "Safety", "location": "Workshop", "quantity": 0, "min_quantity": 5, "unit": "pair", "notes": "Size L" },
+  { "name": "First aid kit", "sku": "SA-5002", "category": "Safety", "location": "Van 1", "quantity": 3, "min_quantity": 2, "unit": "pcs", "notes": "Check expiry dates every quarter" },
+  { "name": "Paper towels", "sku": "CL-6001", "category": "Cleaning", "location": "Main store", "quantity": 12, "min_quantity": 6, "unit": "roll", "notes": "" },
+  { "name": "Surface cleaner", "sku": "CL-6002", "category": "Cleaning", "location": "Main store", "quantity": 4, "min_quantity": 2, "unit": "l", "notes": "" }
+]

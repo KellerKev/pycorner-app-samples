@@ -1,0 +1,4 @@
+{
+  "requests":    { "add": "signed_in", "read": "own", "change": "editors" },
+  "withdrawals": { "add": "signed_in", "read": "own", "change": "editors" }
+}

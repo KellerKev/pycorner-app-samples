@@ -1,0 +1,122 @@
+{
+  "title": "Requests & approvals",
+  "logo": "",
+  "accent": "#2563eb",
+  "currency": "EUR",
+  "reject_needs_comment": true,
+
+  "types": [
+    {
+      "key": "leave",
+      "label": "Leave",
+      "icon": "calendar",
+      "description": "Holiday, sick days, time off",
+      "summary": ["leave_type", "from..to"],
+      "fields": [
+        { "name": "from", "label": "From", "type": "date", "required": true },
+        { "name": "to", "label": "To", "type": "date", "required": true, "not_before": "from" },
+        { "name": "leave_type", "label": "Type", "type": "select", "required": true, "options": ["Holiday", "Sick leave", "Unpaid leave", "Other"] },
+        { "name": "note", "label": "Note", "type": "longtext" }
+      ]
+    },
+    {
+      "key": "purchase",
+      "label": "Purchase",
+      "icon": "cart",
+      "description": "Equipment, software, supplies",
+      "summary": ["item", "amount"],
+      "amount_field": "amount",
+      "fields": [
+        { "name": "item", "label": "Item", "type": "text", "required": true },
+        { "name": "supplier", "label": "Supplier", "type": "text" },
+        { "name": "amount", "label": "Amount", "type": "money", "required": true },
+        { "name": "reason", "label": "Reason", "type": "longtext", "required": true },
+        { "name": "link", "label": "Link", "type": "url", "hint": "To the product or the offer" }
+      ]
+    },
+    {
+      "key": "it_access",
+      "label": "IT access",
+      "icon": "key",
+      "description": "Access to a system or a tool",
+      "summary": ["system", "access_level"],
+      "fields": [
+        { "name": "system", "label": "System", "type": "select", "required": true, "options": ["Email", "File share", "Accounting", "Customer database", "Wiki"] },
+        { "name": "access_level", "label": "Access level", "type": "select", "required": true, "options": ["Read", "Edit", "Admin"] },
+        { "name": "reason", "label": "Reason", "type": "longtext", "required": true }
+      ]
+    }
+  ],
+
+  "statuses": {
+    "submitted": "Submitted",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn"
+  },
+
+  "texts": {
+    "tab_new": "New request",
+    "tab_mine": "My requests",
+    "tab_approvals": "Approvals",
+    "new_title": "What do you need?",
+    "new_intro": "Pick a type, fill in the form, and follow its status under My requests.",
+    "back_types": "All request types",
+    "your_name": "Your name",
+    "submit": "Send request",
+    "submitted_ok": "Request sent.",
+    "required": "Please fill in {field}.",
+    "not_before": "{field} can't be before {other}.",
+    "bad_url": "{field} must be a web address (https://…).",
+    "bad_number": "{field} must be a number.",
+    "signin_title": "Sign in to make a request",
+    "signin_text": "Requests go to the people who approve them, with your name on them. Sign in first, then come back here.",
+    "mine_title": "My requests",
+    "mine_empty": "You haven't sent a request yet.",
+    "mine_new": "Make a request",
+    "sent_on": "Sent {date}",
+    "decided_on": "{who} · {date}",
+    "withdraw": "Withdraw",
+    "withdraw_confirm": "Withdraw this request? The approvers see it as withdrawn.",
+    "withdrawn_ok": "Request withdrawn.",
+    "details": "Details",
+    "approvals_title": "Approvals",
+    "stat_open": "Open",
+    "stat_approved_month": "Approved this month",
+    "stat_amount_month": "Purchases approved this month",
+    "filter_type": "Type",
+    "filter_status": "Status",
+    "all_types": "All types",
+    "all_statuses": "All statuses",
+    "search": "Search name or text",
+    "export_csv": "Export CSV",
+    "approvals_empty": "Nothing here. Change the filters to see other requests.",
+    "shown": "{n} of {total} shown",
+    "comment": "Comment",
+    "comment_hint": "The requester sees it",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved_ok": "Approved.",
+    "rejected_ok": "Rejected.",
+    "comment_needed": "Please say why in the comment when you reject.",
+    "name_needed": "Please enter your name at the top first.",
+    "from_person": "From {name}",
+    "unknown_person": "Someone",
+    "col_id": "ID",
+    "col_type": "Type",
+    "col_requester": "Requester",
+    "col_sent": "Sent",
+    "col_status": "Status",
+    "col_decided": "Decided",
+    "col_decided_by": "Decided by",
+    "col_comment": "Comment",
+    "cancel": "Cancel",
+    "error_load": "The requests could not be loaded.",
+    "err_401": "Please sign in first.",
+    "err_403": "You aren't allowed to do that here.",
+    "err_409": "That isn't possible any more.",
+    "err_413": "That is too big.",
+    "err_429": "Too many at once; try again in a minute.",
+    "err_generic": "Something went wrong."
+  }
+}

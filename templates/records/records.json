@@ -1,0 +1,194 @@
+{
+  "title": "Equipment & loans",
+  "tables": [
+    {
+      "name": "items",
+      "label": "Items",
+      "storage": "local",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "select",
+          "options": [
+            "Laptop",
+            "Monitor",
+            "Camera",
+            "Audio",
+            "Projector",
+            "Tablet",
+            "Tool",
+            "Furniture"
+          ]
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "options": [
+            "Available",
+            "On loan",
+            "In repair",
+            "Retired"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "money"
+        },
+        {
+          "name": "purchased",
+          "label": "Purchased",
+          "type": "date"
+        },
+        {
+          "name": "serial",
+          "label": "Serial number",
+          "type": "text"
+        },
+        {
+          "name": "location",
+          "label": "Location",
+          "type": "text"
+        },
+        {
+          "name": "notes",
+          "label": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "title_field": "name",
+      "views": [
+        {
+          "name": "Available",
+          "filter": {
+            "status": "Available"
+          },
+          "sort": "name"
+        },
+        {
+          "name": "Laptops",
+          "filter": {
+            "category": "Laptop"
+          },
+          "sort": "-purchased"
+        },
+        {
+          "name": "Most valuable",
+          "sort": "-value"
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "label": "People",
+      "storage": "local",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "team",
+          "label": "Team",
+          "type": "select",
+          "options": [
+            "Design",
+            "Engineering",
+            "Sales",
+            "Operations",
+            "Support"
+          ]
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "name": "phone",
+          "label": "Phone",
+          "type": "phone"
+        }
+      ],
+      "title_field": "name",
+      "views": [
+        {
+          "name": "By team",
+          "sort": [
+            "team",
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loans",
+      "label": "Loans",
+      "storage": "local",
+      "fields": [
+        {
+          "name": "item",
+          "label": "Item",
+          "type": "link",
+          "table": "items",
+          "required": true
+        },
+        {
+          "name": "person",
+          "label": "Person",
+          "type": "link",
+          "table": "people",
+          "required": true
+        },
+        {
+          "name": "from",
+          "label": "From",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "due",
+          "label": "Due",
+          "type": "date"
+        },
+        {
+          "name": "returned",
+          "label": "Returned",
+          "type": "bool"
+        },
+        {
+          "name": "notes",
+          "label": "Notes",
+          "type": "longtext"
+        }
+      ],
+      "title_field": "item",
+      "views": [
+        {
+          "name": "Open loans",
+          "filter": {
+            "returned": false
+          },
+          "sort": "due"
+        },
+        {
+          "name": "Returned",
+          "filter": {
+            "returned": true
+          },
+          "sort": "-from"
+        }
+      ]
+    }
+  ]
+}

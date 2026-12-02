@@ -1,0 +1,25 @@
+{
+  "template": "records",
+  "title": "Records",
+  "logo": "",
+  "accent": "#4f46e5",
+  "currency": "EUR",
+  "locale": "",
+  "date_order": "dmy",
+  "page_size": 50,
+  "texts": {
+    "new_row": "New row",
+    "search": "Search",
+    "all_rows": "All rows",
+    "empty_table": "No rows yet.",
+    "empty_filtered": "No rows match the search and filters.",
+    "import": "Import",
+    "export": "Export",
+    "report": "Report",
+    "design": "Design",
+    "save": "Save",
+    "saved": "Saved.",
+    "deleted": "Row deleted.",
+    "no_tables": "There are no tables yet."
+  }
+}

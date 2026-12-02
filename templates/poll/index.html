@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live poll</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/qrcode.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" data-brand-logo alt="" hidden>
+    <span class="name" data-brand-name></span>
+    <span class="spacer"></span>
+    <nav class="seg" id="modeSwitch" aria-label="View" hidden>
+      <button type="button" data-mode="vote" aria-pressed="true">Vote</button>
+      <button type="button" data-mode="results" aria-pressed="false">Results</button>
+      <button type="button" data-mode="manage" aria-pressed="false">Manage</button>
+    </nav>
+  </header>
+  <main id="app" class="container narrow">
+    <p class="empty">Loading…</p>
+  </main>
+</body>
+</html>

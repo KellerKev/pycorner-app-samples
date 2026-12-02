@@ -1,0 +1,129 @@
+{
+  "title": "Quote calculator",
+  "accent": "#4f46e5",
+  "logo": "",
+
+  "locale": "",
+  "currency": "EUR",
+
+  "vat_rates": [
+    { "name": "Standard", "rate": 21 },
+    { "name": "Reduced", "rate": 9 },
+    { "name": "Zero", "rate": 0 }
+  ],
+  "default_vat": "Standard",
+
+  "volume_discount": {
+    "applies_to": "subtotal",
+    "tiers": [
+      { "from": 2500, "percent": 3 },
+      { "from": 5000, "percent": 5 },
+      { "from": 10000, "percent": 8 }
+    ]
+  },
+  "extra_discount": { "enabled": true, "max_percent": 25 },
+
+  "validity_days": 30,
+  "number_prefix": "Q-",
+  "statuses": ["Draft", "Sent", "Won", "Lost"],
+
+  "company": {
+    "name": "Acme Office Supplies",
+    "address": "1 Example Street\n1000 AB Sample City",
+    "email": "sales@example.com",
+    "phone": "+00 20 000 0000",
+    "website": "www.example.com",
+    "vat_id": "VAT XX000000000",
+    "bank": "IBAN XX00 BANK 0000 0000 00"
+  },
+  "terms": "Prices are in the currency shown and exclude VAT unless stated. This quote is valid until the date above. Delivery within 10 working days after the order. Payment within 14 days of the invoice date.",
+
+  "price_list_csv": "data/prices.csv",
+  "products": [
+    { "name": "Laptop 14", "unit": "piece", "price": 899, "category": "Hardware",
+      "options": [ { "name": "3-year warranty", "price": 89 }, { "name": "Docking station", "price": 149 } ] },
+    { "name": "Laptop 16 Pro", "unit": "piece", "price": 1499, "category": "Hardware",
+      "options": [ { "name": "3-year warranty", "price": 129 }, { "name": "32 GB memory", "price": 220 } ] },
+    { "name": "Monitor 27\"", "unit": "piece", "price": 329, "category": "Hardware",
+      "options": [ { "name": "Height-adjustable arm", "price": 59 } ] },
+    { "name": "Keyboard and mouse set", "unit": "set", "price": 69, "category": "Hardware" },
+    { "name": "Desk chair Comfort", "unit": "piece", "price": 289, "category": "Furniture",
+      "options": [ { "name": "Headrest", "price": 39 } ] },
+    { "name": "Standing desk 160", "unit": "piece", "price": 649, "category": "Furniture" },
+    { "name": "Office software licence", "unit": "user / year", "price": 120, "category": "Software", "vat": "Standard" },
+    { "name": "Setup and installation", "unit": "hour", "price": 85, "category": "Services" },
+    { "name": "On-site training", "unit": "day", "price": 950, "category": "Services" },
+    { "name": "Reference book: Office basics", "unit": "piece", "price": 24.5, "category": "Books", "vat": "Reduced" },
+    { "name": "Delivery", "unit": "trip", "price": 45, "category": "Services" }
+  ],
+
+  "customer_fields": [
+    { "name": "company", "label": "Company", "type": "text" },
+    { "name": "contact", "label": "Contact person", "type": "text", "required": true },
+    { "name": "email", "label": "Email", "type": "email" },
+    { "name": "address", "label": "Address", "type": "longtext" },
+    { "name": "reference", "label": "Your reference", "type": "text" }
+  ],
+
+  "texts": {
+    "tab_new": "New quote",
+    "tab_mine": "My quotes",
+    "tab_all": "All quotes",
+    "customer": "Customer",
+    "items": "Items",
+    "add_item": "Add item",
+    "product": "Product or service",
+    "pick_product": "Choose…",
+    "quantity": "Quantity",
+    "unit_price": "Unit price",
+    "line_total": "Amount",
+    "note": "Note",
+    "note_placeholder": "Optional note for this line",
+    "options": "Options",
+    "remove": "Remove",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "volume_discount": "Volume discount",
+    "extra_discount": "Extra discount",
+    "net": "Total excl. VAT",
+    "vat": "VAT",
+    "total": "Total",
+    "total_incl": "Total incl. VAT",
+    "quote": "Quote",
+    "quote_number": "Quote number",
+    "date": "Date",
+    "valid_until": "Valid until",
+    "notes": "Notes on this quote",
+    "notes_placeholder": "Shown on the quote, above the terms",
+    "print": "Print / save as PDF",
+    "copy": "Copy as text",
+    "save": "Save quote",
+    "update": "Save changes",
+    "save_as_new": "Save as a new quote",
+    "new_quote": "Start a new quote",
+    "sign_in_to_save": "Sign in to save quotes. You can still calculate, print and copy.",
+    "saved": "Quote saved",
+    "copied": "Copied to the clipboard",
+    "empty_items": "Add a product or service to start.",
+    "empty_quotes": "No quotes yet.",
+    "export_csv": "Export CSV",
+    "search": "Search quotes",
+    "all_statuses": "All statuses",
+    "open": "Open",
+    "status": "Status",
+    "customer_col": "Customer",
+    "created_by": "By",
+    "stat_count": "Quotes",
+    "stat_open": "Open value",
+    "stat_won": "Won value",
+    "stat_rate": "Win rate",
+    "next_tier": "Add {amount} more for {percent}% volume discount",
+    "contact_required": "Please fill in the contact person.",
+    "need_items": "Add at least one item first.",
+    "terms": "Terms",
+    "on": "on",
+    "role_editor": "Editor",
+    "role_signed_in": "Signed in",
+    "not_in_list": "Not in the price list any more"
+  }
+}

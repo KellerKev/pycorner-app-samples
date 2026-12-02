@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheets</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" data-brand-logo alt="" hidden>
+    <span class="name" data-brand-name>Sheets</span>
+    <span class="sep" aria-hidden="true"></span>
+    <input id="bookName" class="doc-title" type="text" aria-label="Workbook name" autocomplete="off" spellcheck="false">
+    <span id="saveState" class="save-state" role="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <button id="booksBtn" class="btn small" type="button">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5l1.5 2H17v9H3z"/></svg><span class="label" data-text="workbooks">Workbooks</span>
+    </button>
+    <div class="menu">
+      <button id="fileBtn" class="btn small" type="button" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z M12 2.5v3h3"/></svg><span class="label">File</span>
+      </button>
+      <div class="menu-pop" role="menu" hidden>
+        <button type="button" role="menuitem" data-act="new">New workbook</button>
+        <button type="button" role="menuitem" data-act="copy">Make a copy</button>
+        <hr>
+        <button type="button" role="menuitem" data-act="import">Import .xlsx or .csv…</button>
+        <button type="button" role="menuitem" data-act="xlsx">Download .xlsx</button>
+        <button type="button" role="menuitem" data-act="csv">Download this sheet as .csv</button>
+        <hr>
+        <button type="button" role="menuitem" data-act="help">Functions and shortcuts</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Formatting">
+    <button type="button" class="tb" data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+      <svg viewBox="0 0 20 20"><path d="M7.5 5 3.5 9l4 4M4 9h8a4.5 4.5 0 0 1 0 9h-2"/></svg></button>
+    <button type="button" class="tb" data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo">
+      <svg viewBox="0 0 20 20"><path d="m12.5 5 4 4-4 4M16 9H8a4.5 4.5 0 0 0 0 9h2"/></svg></button>
+    <span class="tb-sep"></span>
+    <label class="sr-only" for="fmtSelect">Number format</label>
+    <select id="fmtSelect" class="tb-select" title="Number format">
+      <option value="">General</option>
+      <option value="number">Number 1,000.12</option>
+      <option value="percent">Percent 10.5%</option>
+      <option value="currency">Currency</option>
+      <option value="date">Date</option>
+    </select>
+    <span class="tb-sep"></span>
+    <button type="button" class="tb" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed="false">
+      <svg viewBox="0 0 20 20"><path d="M6 4h5a3 3 0 0 1 0 6H6zM6 10h6a3 3 0 0 1 0 6H6z" class="thick"/></svg></button>
+    <button type="button" class="tb" data-cmd="left" title="Align left" aria-label="Align left" aria-pressed="false">
+      <svg viewBox="0 0 20 20"><path d="M3 5h14M3 9h9M3 13h14M3 17h9"/></svg></button>
+    <button type="button" class="tb" data-cmd="center" title="Align centre" aria-label="Align centre" aria-pressed="false">
+      <svg viewBox="0 0 20 20"><path d="M3 5h14M5.5 9h9M3 13h14M5.5 17h9"/></svg></button>
+    <button type="button" class="tb" data-cmd="right" title="Align right" aria-label="Align right" aria-pressed="false">
+      <svg viewBox="0 0 20 20"><path d="M3 5h14M8 9h9M3 13h14M8 17h9"/></svg></button>
+    <span class="tb-sep"></span>
+    <button type="button" class="tb" data-cmd="sum" title="Sum below the selection" aria-label="Sum">
+      <svg viewBox="0 0 20 20"><path d="M15 4H5l5.5 6L5 16h10"/></svg></button>
+    <button type="button" class="tb wide" data-cmd="chart" title="Chart from the selection" aria-label="Chart">
+      <svg viewBox="0 0 20 20"><path d="M3 17h14M5.5 14V9M10 14V5M14.5 14v-3"/></svg><span>Chart</span></button>
+    <button type="button" class="tb" data-cmd="clear" title="Clear formatting" aria-label="Clear formatting">
+      <svg viewBox="0 0 20 20"><path d="M5 4h10M10 4l-3 12M4 17l12-12" /></svg></button>
+  </div>
+
+  <div class="formula-bar">
+    <label class="sr-only" for="nameBox">Cell address</label>
+    <input id="nameBox" type="text" autocomplete="off" spellcheck="false" title="Type an address like B12 and press Enter">
+    <span class="fx" aria-hidden="true">fx</span>
+    <label class="sr-only" for="formulaInput">Cell content</label>
+    <input id="formulaInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a value or a formula such as =SUM(B2:B8)">
+  </div>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main class="workspace">
+    <div id="grid" class="grid-scroll" tabindex="0" role="grid" aria-label="Spreadsheet"></div>
+    <aside id="chartPanel" class="side-panel" hidden aria-label="Chart">
+      <div class="panel-head">
+        <strong>Chart</strong>
+        <span id="chartRange" class="badge"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost small icon" id="chartClose" aria-label="Close the chart">×</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Chart type">
+        <button type="button" role="radio" data-type="bar" aria-checked="true">Bars</button>
+        <button type="button" role="radio" data-type="line" aria-checked="false">Line</button>
+      </div>
+      <div id="chartBody" class="chart-body"></div>
+      <div class="chart-tip" hidden></div>
+      <div class="panel-foot">
+        <button type="button" class="btn small" id="chartUse">Use the selection</button>
+        <button type="button" class="btn small ghost danger" id="chartRemove">Remove chart</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="sheet-bar">
+    <button type="button" class="btn ghost small icon" id="addSheet" title="Add a sheet" aria-label="Add a sheet">+</button>
+    <div id="tabs" class="sheet-tabs" role="tablist" aria-label="Sheets"></div>
+    <span id="stats" class="stats" aria-live="polite"></span>
+  </footer>
+
+  <dialog id="booksDlg" class="dlg wide" aria-labelledby="booksTitle">
+    <div class="dlg-head">
+      <h2 id="booksTitle" data-text="workbooks">Workbooks</h2>
+      <button type="button" class="btn ghost small icon" data-close aria-label="Close">×</button>
+    </div>
+    <div class="row books-actions">
+      <button type="button" class="btn primary small" id="newBook" data-text="new_workbook">New workbook</button>
+      <button type="button" class="btn small" id="importBook">Import .xlsx or .csv</button>
+      <span class="spacer"></span>
+      <label class="sr-only" for="bookSearch">Search</label>
+      <input id="bookSearch" type="search" placeholder="Search">
+    </div>
+    <div id="bookList" class="book-list"></div>
+    <p id="storageNote" class="small faint"></p>
+  </dialog>
+
+  <dialog id="askDlg" class="dlg" aria-labelledby="askTitle">
+    <form method="dialog">
+      <h2 id="askTitle"></h2>
+      <p id="askText" class="muted"></p>
+      <div id="askField" class="field"><label for="askInput" id="askLabel"></label><input id="askInput" type="text" autocomplete="off"></div>
+      <div class="row end">
+        <button type="submit" value="cancel" class="btn" formnovalidate>Cancel</button>
+        <button type="submit" value="ok" class="btn primary" id="askOk">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="helpDlg" class="dlg wide" aria-labelledby="helpTitle">
+    <div class="dlg-head">
+      <h2 id="helpTitle">Functions and shortcuts</h2>
+      <button type="button" class="btn ghost small icon" data-close aria-label="Close">×</button>
+    </div>
+    <div id="helpBody" class="help-body"></div>
+  </dialog>
+
+  <input type="file" id="filePick" accept=".xlsx,.xls,.ods,.csv,.tsv,.txt" hidden>
+</body>
+</html>

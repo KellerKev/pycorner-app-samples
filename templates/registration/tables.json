@@ -1,0 +1,4 @@
+{
+  "attendees": { "add": "anyone", "read": "editors", "change": "editors", "limit": 40 },
+  "waitlist":  { "add": "anyone", "read": "editors", "change": "editors" }
+}

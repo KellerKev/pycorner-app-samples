@@ -1,0 +1,39 @@
+{
+  "title": "Docs",
+  "logo": "",
+  "accent": "#2563eb",
+  "storage": "shared",
+  "autosave_seconds": 1.5,
+  "image_max_px": 1400,
+  "image_max_kb": 350,
+  "max_doc_kb": 2048,
+  "welcome": "data/welcome.html",
+  "welcome_title": "Welcome to your documents",
+  "ai": true,
+  "languages": ["English", "German", "French", "Spanish", "Italian", "Dutch", "Polish", "Portuguese"],
+  "ai_prompts": {
+    "summarise": "Summarise the following text. Use a few short paragraphs or bullet points and the same language as the text.",
+    "shorter": "Rewrite the following text so it is about half as long. Keep the meaning, the tone and the language.",
+    "grammar": "Correct the spelling, grammar and punctuation of the following text. Change nothing else and keep the language.",
+    "translate": "Translate the following text into {language}. Keep the structure (headings, lists, emphasis)."
+  },
+  "texts": {
+    "documents": "Documents",
+    "new_document": "New document",
+    "untitled": "Untitled document",
+    "placeholder": "Start writing…",
+    "empty": "No documents yet. Start a new one or import a file.",
+    "no_match": "No document has that title.",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "unsaved": "Not saved yet",
+    "read_only": "Only the person who wrote this document can change it. Make a copy to edit your own.",
+    "changed_elsewhere": "This document was changed somewhere else since you opened it.",
+    "sign_in": "Sign in to see the documents.",
+    "local_note": "Your documents stay in this browser on this device. Download a copy now and then as a backup.",
+    "shared_note": "Documents are shared with everybody who is signed in to this app.",
+    "too_big": "This document is too big ({size} KB; at most {limit} KB). Make the pictures smaller or split it into two documents.",
+    "ai_demo": "AI help works when the app runs on its platform, not in demo mode.",
+    "ai_off": "AI help is switched off for this app."
+  }
+}

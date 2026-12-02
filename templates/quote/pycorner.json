@@ -1,0 +1,7 @@
+{
+  "project": {
+    "name": "Quote calculator",
+    "type": "web",
+    "description": "Turn a price list into quotes: line items, volume discounts, VAT, print or save as PDF, copy as text, and a shared list of saved quotes with Sent / Won / Lost."
+  }
+}

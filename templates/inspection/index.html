@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspection checklist</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" data-brand-logo hidden alt="">
+    <span class="name" data-brand-name></span>
+    <span class="spacer"></span>
+  </header>
+
+  <nav class="tabs-bar no-print" id="tabs" hidden aria-label="Sections"></nav>
+
+  <main class="container narrow" id="main">
+    <div class="loading" aria-busy="true"><span class="spinner"></span></div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button type="button" class="btn ghost close" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close id="dialog-cancel"></button>
+        <button type="submit" class="btn primary" id="dialog-submit"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

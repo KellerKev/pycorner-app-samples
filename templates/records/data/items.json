@@ -1,0 +1,243 @@
+[
+  {
+    "id": "it-01",
+    "name": "Laptop 14",
+    "category": "Laptop",
+    "status": "On loan",
+    "value": 1290,
+    "purchased": "2025-02-11",
+    "serial": "LAP-76510",
+    "location": "Shelf A1"
+  },
+  {
+    "id": "it-02",
+    "name": "Laptop 14 (second)",
+    "category": "Laptop",
+    "status": "Available",
+    "value": 1290,
+    "purchased": "2025-02-11",
+    "serial": "LAP-38140",
+    "location": "Shelf A1"
+  },
+  {
+    "id": "it-03",
+    "name": "Laptop 16 Pro",
+    "category": "Laptop",
+    "status": "On loan",
+    "value": 2390,
+    "purchased": "2026-01-20",
+    "serial": "LAP-14914",
+    "location": "Shelf A1"
+  },
+  {
+    "id": "it-04",
+    "name": "Laptop 13 Light",
+    "category": "Laptop",
+    "status": "Available",
+    "value": 980,
+    "purchased": "2024-06-03",
+    "serial": "LAP-21265",
+    "location": "Shelf A2"
+  },
+  {
+    "id": "it-05",
+    "name": "Monitor 27",
+    "category": "Monitor",
+    "status": "Available",
+    "value": 349,
+    "purchased": "2024-09-15",
+    "serial": "MON-66838",
+    "location": "Room 2"
+  },
+  {
+    "id": "it-06",
+    "name": "Monitor 27 (second)",
+    "category": "Monitor",
+    "status": "Available",
+    "value": 349,
+    "purchased": "2024-09-15",
+    "serial": "MON-64810",
+    "location": "Room 2"
+  },
+  {
+    "id": "it-07",
+    "name": "Monitor 32 Curved",
+    "category": "Monitor",
+    "status": "Available",
+    "value": 529,
+    "purchased": "2025-11-04",
+    "serial": "MON-19156",
+    "location": "Room 2"
+  },
+  {
+    "id": "it-08",
+    "name": "Camera Kit 2",
+    "category": "Camera",
+    "status": "On loan",
+    "value": 1850,
+    "purchased": "2023-04-27",
+    "serial": "CAM-41544",
+    "location": "Cabinet B"
+  },
+  {
+    "id": "it-09",
+    "name": "Action Camera",
+    "category": "Camera",
+    "status": "Available",
+    "value": 399,
+    "purchased": "2025-07-08",
+    "serial": "CAM-21889",
+    "location": "Cabinet B"
+  },
+  {
+    "id": "it-10",
+    "name": "Tripod Tall",
+    "category": "Camera",
+    "status": "On loan",
+    "value": 129,
+    "purchased": "2023-04-27",
+    "serial": "CAM-82226",
+    "location": "Cabinet B"
+  },
+  {
+    "id": "it-11",
+    "name": "Wireless Mic Set",
+    "category": "Audio",
+    "status": "On loan",
+    "value": 459,
+    "purchased": "2024-03-12",
+    "serial": "AUD-65642",
+    "location": "Cabinet C"
+  },
+  {
+    "id": "it-12",
+    "name": "Headset Pro",
+    "category": "Audio",
+    "status": "On loan",
+    "value": 219,
+    "purchased": "2025-05-30",
+    "serial": "AUD-17747",
+    "location": "Cabinet C"
+  },
+  {
+    "id": "it-13",
+    "name": "Conference Speaker",
+    "category": "Audio",
+    "status": "Available",
+    "value": 289,
+    "purchased": "2024-10-21",
+    "serial": "AUD-84115",
+    "location": "Room 1"
+  },
+  {
+    "id": "it-14",
+    "name": "Projector HD",
+    "category": "Projector",
+    "status": "In repair",
+    "value": 699,
+    "purchased": "2022-11-18",
+    "serial": "PRO-26226",
+    "location": "Room 1",
+    "notes": "Lamp flickers; sent for repair."
+  },
+  {
+    "id": "it-15",
+    "name": "Projector Mini",
+    "category": "Projector",
+    "status": "On loan",
+    "value": 349,
+    "purchased": "2025-03-02",
+    "serial": "PRO-39260",
+    "location": "Cabinet C"
+  },
+  {
+    "id": "it-16",
+    "name": "Tablet 11",
+    "category": "Tablet",
+    "status": "On loan",
+    "value": 649,
+    "purchased": "2025-08-19",
+    "serial": "TAB-92657",
+    "location": "Shelf A3"
+  },
+  {
+    "id": "it-17",
+    "name": "Tablet 11 (second)",
+    "category": "Tablet",
+    "status": "Available",
+    "value": 649,
+    "purchased": "2025-08-19",
+    "serial": "TAB-92238",
+    "location": "Shelf A3"
+  },
+  {
+    "id": "it-18",
+    "name": "Drawing Tablet",
+    "category": "Tablet",
+    "status": "Available",
+    "value": 379,
+    "purchased": "2024-01-09",
+    "serial": "TAB-86414",
+    "location": "Shelf A3"
+  },
+  {
+    "id": "it-19",
+    "name": "Cordless Drill",
+    "category": "Tool",
+    "status": "Available",
+    "value": 159,
+    "purchased": "2023-09-05",
+    "serial": "TOO-18108",
+    "location": "Store room"
+  },
+  {
+    "id": "it-20",
+    "name": "Label Printer",
+    "category": "Tool",
+    "status": "Available",
+    "value": 119,
+    "purchased": "2024-12-02",
+    "serial": "TOO-85642",
+    "location": "Store room"
+  },
+  {
+    "id": "it-21",
+    "name": "Laser Measure",
+    "category": "Tool",
+    "status": "Available",
+    "value": 89,
+    "purchased": "2025-04-14",
+    "serial": "TOO-86748",
+    "location": "Store room"
+  },
+  {
+    "id": "it-22",
+    "name": "Standing Desk Frame",
+    "category": "Furniture",
+    "status": "On loan",
+    "value": 420,
+    "purchased": "2024-02-26",
+    "serial": "FUR-61993",
+    "location": "Store room"
+  },
+  {
+    "id": "it-23",
+    "name": "Folding Table",
+    "category": "Furniture",
+    "status": "Retired",
+    "value": 75,
+    "purchased": "2022-05-17",
+    "serial": "FUR-16499",
+    "location": "Store room"
+  },
+  {
+    "id": "it-24",
+    "name": "Whiteboard on Wheels",
+    "category": "Furniture",
+    "status": "Available",
+    "value": 240,
+    "purchased": "2023-10-10",
+    "serial": "FUR-38977",
+    "location": "Room 2"
+  }
+]

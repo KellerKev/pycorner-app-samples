@@ -1,0 +1,212 @@
+/* Docs: a document list and a paper-like editor on top of lib/base.css and the editor's own
+   stylesheet (lib/quill.snow.css), recoloured here for light and dark. */
+
+:root { --paper: var(--surface); --desk: var(--bg); }
+@media (prefers-color-scheme: dark) { :root { --paper: #171c27; --desk: #0b0e14; } }
+
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.spacer { flex: 1; }
+.row.end { justify-content: flex-end; }
+.btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ─── header ─────────────────────────────────────────────────────────────── */
+.app-header { padding: .5rem 1rem; gap: .5rem; z-index: 20; flex-shrink: 0; }
+.icon-btn { width: 34px; height: 34px; padding: 0; }
+.app-header input.doc-title { font: inherit; font-weight: 600; font-size: 1rem; color: var(--text); background: transparent; border: 1px solid transparent;
+  border-radius: var(--radius-sm); padding: .3rem .5rem; width: 22rem; max-width: 42vw; min-width: 6rem; }
+.app-header input.doc-title:hover { border-color: var(--border); }
+.app-header input.doc-title:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+.save-state { font-size: .82rem; color: var(--faint); white-space: nowrap; display: inline-flex; align-items: center; gap: .35rem; }
+.save-state:not(:empty)::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.save-state.busy::before { background: var(--warn); }
+.save-state.bad { color: var(--bad); }
+.save-state.bad::before { background: var(--bad); }
+body[data-view=editor] .app-header .name { display: none; }
+
+.menu { position: relative; }
+.menu-pop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 250px; max-height: 75vh; overflow: auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: .3rem; z-index: 40; }
+.menu-pop button { display: flex; align-items: center; gap: .55rem; width: 100%; text-align: left; padding: .5rem .7rem; border: 0; background: none;
+  font: inherit; font-size: .92rem; color: var(--text); border-radius: 6px; cursor: pointer; }
+.menu-pop button:hover:not(:disabled), .menu-pop button:focus-visible { background: var(--surface-2); outline: none; }
+.menu-pop button:disabled { opacity: .45; cursor: not-allowed; }
+.menu-pop button.danger { color: var(--bad); }
+.menu-pop hr { border: 0; border-top: 1px solid var(--border); margin: .3rem 0; }
+.menu-head { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin: .45rem .7rem .2rem; }
+.menu-note { font-size: .84rem; color: var(--muted); background: var(--surface-2); border-radius: 6px; padding: .55rem .7rem; margin: .1rem .1rem .3rem; }
+.ai-off { display: none !important; }
+#aiBtn svg { stroke: var(--accent); }
+#aiBtn.muted-btn svg { stroke: currentColor; opacity: .6; }
+
+/* ─── the document list ──────────────────────────────────────────────────── */
+.list-scroll { flex: 1; overflow: auto; }
+.list-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.list-head h1 { margin-bottom: .2rem; }
+.list-head p { margin: 0; }
+#search { margin-bottom: 1rem; }
+.doc-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.doc-list .empty { margin: 0; }
+.doc-row { display: grid; grid-template-columns: minmax(0, 1fr) 11rem 6.5rem; align-items: center; gap: .75rem; padding: .3rem .75rem .3rem .5rem;
+  border-bottom: 1px solid var(--border); }
+.doc-row.with-author, .doc-row.head:has(+ .with-author) { grid-template-columns: minmax(0, 1fr) 11rem 9rem 6.5rem; }
+.doc-row:last-child { border-bottom: 0; }
+.doc-row:not(.head):hover { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.doc-row.head { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); font-weight: 600; padding-top: .6rem; padding-bottom: .6rem;
+  background: var(--surface-2); }
+.doc-row.head span:first-child { padding-left: 3rem; }
+.doc-open { display: flex; align-items: center; gap: .75rem; padding: .45rem .5rem; color: var(--text); text-decoration: none; border-radius: 8px; min-width: 0; }
+.doc-open:hover .t { color: var(--accent); }
+.doc-open .ico { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.doc-open .ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.doc-open .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-row .when, .doc-row .who { font-size: .86rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-row .acts { display: flex; justify-content: flex-end; gap: 2px; }
+.doc-row .acts button { width: 32px; height: 32px; border: 0; background: none; border-radius: 6px; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.doc-row .acts button:hover { background: var(--surface-2); color: var(--text); }
+.doc-row .acts button.danger:hover { color: var(--bad); }
+.doc-row .acts svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ─── the editor ─────────────────────────────────────────────────────────── */
+.editor-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ql-toolbar.ql-snow.toolbar { border: 0; border-bottom: 1px solid var(--border); background: var(--surface); padding: .3rem .75rem; display: flex;
+  align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px; font-family: var(--font); flex-shrink: 0; }
+.ql-toolbar.ql-snow .ql-formats { margin-right: 0; display: inline-flex; align-items: center; padding: 0 .3rem; }
+.ql-toolbar.ql-snow .ql-formats + .ql-formats { border-left: 1px solid var(--border); }
+.ql-toolbar.ql-snow button { width: 32px; height: 32px; padding: 6px; border-radius: 6px; }
+.ql-toolbar.ql-snow button:hover { background: var(--surface-2); }
+.ql-toolbar.ql-snow button.ql-active { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.ql-toolbar.disabled { pointer-events: none; opacity: .45; }
+.ql-snow .ql-stroke { stroke: var(--text); }
+.ql-snow .ql-fill, .ql-snow .ql-stroke.ql-fill { fill: var(--text); }
+.ql-snow.ql-toolbar button:hover .ql-stroke, .ql-snow.ql-toolbar button.ql-active .ql-stroke, .ql-snow .ql-picker-label:hover .ql-stroke,
+.ql-snow .ql-picker-label.ql-active .ql-stroke, .ql-snow .ql-picker-item:hover .ql-stroke, .ql-snow .ql-picker-item.ql-selected .ql-stroke { stroke: var(--accent); }
+.ql-snow.ql-toolbar button:hover .ql-fill, .ql-snow.ql-toolbar button.ql-active .ql-fill, .ql-snow .ql-picker-label:hover .ql-fill,
+.ql-snow .ql-picker-item.ql-selected .ql-fill { fill: var(--accent); }
+.ql-snow.ql-toolbar button:hover, .ql-snow.ql-toolbar button.ql-active, .ql-snow .ql-picker-label:hover, .ql-snow .ql-picker-item:hover,
+.ql-snow .ql-picker-item.ql-selected, .ql-snow .ql-picker-label.ql-active { color: var(--accent); }
+.ql-snow .ql-picker { color: var(--text); height: 32px; font-size: .9rem; font-weight: 500; }
+.ql-snow .ql-picker.ql-header { width: 128px; }
+.ql-snow .ql-picker-label { border-radius: 6px; padding-left: .55rem; border: 1px solid transparent; display: flex; align-items: center; }
+.ql-snow .ql-picker-label:hover { background: var(--surface-2); }
+.ql-snow.ql-toolbar .ql-picker.ql-expanded .ql-picker-label { color: var(--text); }
+.ql-snow.ql-toolbar .ql-picker.ql-expanded .ql-picker-label { border-color: var(--border); }
+.ql-snow .ql-picker-options { background: var(--surface); border-radius: 10px; padding: .3rem; box-shadow: var(--shadow); }
+.ql-snow.ql-toolbar .ql-picker.ql-expanded .ql-picker-options { border-color: var(--border); margin-top: 4px; }
+.ql-snow .ql-picker-item { border-radius: 6px; padding: .25rem .5rem; }
+.ql-snow .ql-picker.ql-header .ql-picker-label::before, .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: "Normal text"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="1"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="1"]::before { content: "Heading 1"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: "Heading 2"; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before, .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: "Heading 3"; }
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="1"]::before { font-size: 1.5em; }
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { font-size: 1.25em; }
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { font-size: 1.08em; }
+
+.table-pop { position: fixed; right: auto; min-width: 220px; }
+.banner { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .5rem 1rem; font-size: .9rem; flex-shrink: 0;
+  background: color-mix(in srgb, var(--warn) 13%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--warn) 35%, var(--border)); }
+.banner.info { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border-bottom-color: color-mix(in srgb, var(--accent) 25%, var(--border)); }
+.banner.bad { background: color-mix(in srgb, var(--bad) 11%, var(--surface)); border-bottom-color: color-mix(in srgb, var(--bad) 30%, var(--border)); }
+.banner .grow { flex: 1; min-width: 12rem; }
+
+/* the page: paper on a desk */
+.page-scroll { flex: 1; overflow: auto; background: var(--desk); padding: 2rem 1rem 1rem; }
+.page { max-width: 816px; min-height: calc(100% - 2.5rem); margin: 0 auto; background: var(--paper); border: 1px solid var(--border);
+  border-radius: 4px; box-shadow: var(--shadow); padding: 64px 76px 80px; display: flex; flex-direction: column; }
+.page-foot { max-width: 816px; margin: .6rem auto 0; font-size: .78rem; color: var(--faint); text-align: right; }
+.print-title { display: none; }
+.page .ql-container.ql-snow { border: 0; font-family: var(--font); font-size: 16px; flex: 1; display: flex; flex-direction: column; }
+.page .ql-editor { padding: 0; line-height: 1.7; color: var(--text); flex: 1; min-height: 50vh; overflow: visible; }
+.page .ql-editor.ql-blank::before { left: 0; right: 0; color: var(--faint); font-style: normal; }
+.ql-editor h1 { font-size: 2rem; line-height: 1.25; margin: 1.1em 0 .35em; font-weight: 700; letter-spacing: -.02em; }
+.ql-editor h2 { font-size: 1.45rem; line-height: 1.3; margin: 1em 0 .3em; font-weight: 650; }
+.ql-editor h3 { font-size: 1.15rem; line-height: 1.35; margin: .9em 0 .25em; font-weight: 650; }
+.ql-editor > :first-child { margin-top: 0; }
+.page .ql-editor p { margin-bottom: .5em; }
+.ql-snow .ql-editor a { color: var(--accent); }
+.ql-snow .ql-editor blockquote { border-left: 3px solid color-mix(in srgb, var(--accent) 55%, var(--border)); color: var(--muted); padding-left: 1rem;
+  margin: .4rem 0; }
+.ql-snow .ql-editor code { background: var(--surface-2); color: var(--text); border-radius: 4px; padding: .1em .35em; font-family: var(--mono); font-size: .88em; }
+.ql-snow .ql-editor .ql-code-block-container { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: .7rem 1rem; margin: .5rem 0; font-family: var(--mono); font-size: .88rem; line-height: 1.55; }
+.ql-editor li[data-list=checked] { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+.ql-editor li[data-list=checked] > .ql-ui, .ql-editor li[data-list=unchecked] > .ql-ui { color: var(--accent); cursor: pointer; }
+.ql-editor table { border-collapse: collapse; width: 100%; margin: .6rem 0; table-layout: fixed; }
+.ql-editor table td { border: 1px solid var(--border); padding: .35rem .6rem; vertical-align: top; }
+.ql-editor img { max-width: 100%; height: auto; border-radius: 4px; }
+.ql-editor ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+
+/* the link editor of the editor */
+.ql-snow .ql-tooltip { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow);
+  padding: .45rem .7rem; font-family: var(--font); font-size: .88rem; z-index: 15; }
+.ql-snow .ql-tooltip input[type=text] { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+  height: 30px; width: 220px; padding: 0 .5rem; font-size: .88rem; }
+.ql-snow .ql-tooltip a.ql-preview { color: var(--accent); }
+.ql-snow .ql-tooltip a.ql-action::after, .ql-snow .ql-tooltip a.ql-remove::before { color: var(--accent); }
+.ql-snow .ql-tooltip[data-mode=link]::before { content: "Link to:"; color: var(--muted); }
+.ql-snow .ql-tooltip::before { content: "Opens:"; color: var(--muted); }
+.ql-snow .ql-tooltip a.ql-action::after { content: "Change"; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: "Remove"; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: "Save"; }
+
+/* ─── dialogs ────────────────────────────────────────────────────────────── */
+.dlg { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); width: min(92vw, 420px); max-height: 86vh; }
+.dlg.wide { width: min(94vw, 680px); }
+.dlg::backdrop { background: rgb(8 10 18 / .45); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+.dlg-head h2 { margin: 0; }
+.dlg form h2 { margin-bottom: .5rem; }
+.btn.icon { width: 32px; height: 32px; padding: 0; font-size: 1.25rem; line-height: 1; }
+.ai-result { max-height: 52vh; overflow: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: .9rem 1.1rem; margin-bottom: 1rem; line-height: 1.65; }
+.ai-result > :last-child { margin-bottom: 0; }
+.ai-wait { display: flex; align-items: center; gap: .6rem; margin: 0; }
+.bad-text { color: var(--bad); margin: 0; }
+.spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+kbd { font-family: var(--mono); font-size: .8rem; background: var(--surface-2); border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 5px; padding: .05rem .35rem; }
+
+/* ─── phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .app-header { padding: .45rem .6rem; gap: .35rem; }
+  .app-header .btn .label { display: none; }
+  .app-header .btn.small { padding: .4rem .5rem; }
+  .app-header input.doc-title { width: auto; flex: 1; max-width: none; min-width: 0; font-size: .95rem; padding: .3rem .35rem; }
+  body[data-view=editor] .app-header .spacer, body[data-view=editor] .app-header .logo { display: none; }
+  .save-state { font-size: 0; gap: 0; }
+  .ql-toolbar.ql-snow.toolbar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: .25rem .35rem; scrollbar-width: none; }
+  .ql-toolbar.ql-snow.toolbar::-webkit-scrollbar { display: none; }
+  .ql-toolbar.ql-snow .ql-formats { flex-shrink: 0; padding: 0 .15rem; }
+  .ql-snow .ql-picker.ql-header { width: 116px; }
+  .ql-snow .ql-picker-options { position: fixed; min-width: 150px; width: max-content; }
+  .page-scroll { padding: 0; background: var(--paper); }
+  .page { padding: 1.25rem 1.1rem 3rem; border: 0; border-radius: 0; box-shadow: none; min-height: 100%; }
+  .page-foot { padding: 0 1rem 1rem; }
+  .doc-row, .doc-row.with-author { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  .doc-row.head { display: none; }
+  .doc-row .when { grid-column: 1; grid-row: 2; padding-left: 3.6rem; font-size: .8rem; margin-top: -.55rem; padding-bottom: .4rem; }
+  .doc-row .who { display: none; }
+  .doc-row .acts { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ─── printing: only the document ────────────────────────────────────────── */
+@page { margin: 18mm 16mm; }
+@media print {
+  html, body { height: auto; overflow: visible; display: block; background: #fff; }
+  .app-header, .toolbar, .banner, .page-foot, .list-scroll, .demo-note, .toasts, dialog, .menu-pop, .ql-tooltip { display: none !important; }
+  .editor-view, .page-scroll { display: block; overflow: visible; padding: 0; background: #fff; }
+  .page { max-width: none; border: 0; box-shadow: none; padding: 0; margin: 0; background: #fff; display: block; min-height: 0; }
+  .print-title { display: block; font-size: 1.6rem; margin: 0 0 1rem; color: #000; }
+  .print-title:empty { display: none; }
+  .page .ql-editor { color: #000; min-height: 0; font-size: 11.5pt; line-height: 1.55; }
+  .ql-editor h1, .ql-editor h2, .ql-editor h3 { break-after: avoid; color: #000; }
+  .ql-editor img, .ql-editor table, .ql-editor .ql-code-block-container, .ql-editor blockquote { break-inside: avoid; }
+  .ql-snow .ql-editor .ql-code-block-container, .ql-snow .ql-editor code { background: #f3f3f3; color: #000; border-color: #ddd; }
+  .ql-editor table td { border-color: #999; }
+  .ql-snow .ql-editor a { color: #000; text-decoration: underline; }
+  .ql-editor li[data-list] > .ql-ui { color: #000; }
+}

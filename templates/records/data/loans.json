@@ -1,0 +1,154 @@
+[
+  {
+    "id": "ln-01",
+    "item": "it-01",
+    "person": "p-02",
+    "from": "2026-11-03",
+    "due": "2026-12-15",
+    "returned": false
+  },
+  {
+    "id": "ln-02",
+    "item": "it-03",
+    "person": "p-06",
+    "from": "2026-11-20",
+    "due": "2026-12-20",
+    "returned": false,
+    "notes": "For the client workshop."
+  },
+  {
+    "id": "ln-03",
+    "item": "it-08",
+    "person": "p-01",
+    "from": "2026-11-25",
+    "due": "2026-12-05",
+    "returned": false,
+    "notes": "Product photos."
+  },
+  {
+    "id": "ln-04",
+    "item": "it-11",
+    "person": "p-03",
+    "from": "2026-11-28",
+    "due": "2026-12-03",
+    "returned": false
+  },
+  {
+    "id": "ln-05",
+    "item": "it-14",
+    "person": "p-04",
+    "from": "2026-10-01",
+    "due": "2026-10-03",
+    "returned": true,
+    "notes": "Town hall."
+  },
+  {
+    "id": "ln-06",
+    "item": "it-16",
+    "person": "p-07",
+    "from": "2026-11-10",
+    "due": "2026-11-30",
+    "returned": false,
+    "notes": "Late: asked to return it."
+  },
+  {
+    "id": "ln-07",
+    "item": "it-09",
+    "person": "p-10",
+    "from": "2026-09-12",
+    "due": "2026-09-19",
+    "returned": true
+  },
+  {
+    "id": "ln-08",
+    "item": "it-05",
+    "person": "p-05",
+    "from": "2026-08-01",
+    "due": "2026-09-01",
+    "returned": true,
+    "notes": "Home office."
+  },
+  {
+    "id": "ln-09",
+    "item": "it-02",
+    "person": "p-09",
+    "from": "2026-07-14",
+    "due": "2026-08-14",
+    "returned": true
+  },
+  {
+    "id": "ln-10",
+    "item": "it-19",
+    "person": "p-04",
+    "from": "2026-11-29",
+    "due": "2026-12-01",
+    "returned": true
+  },
+  {
+    "id": "ln-11",
+    "item": "it-12",
+    "person": "p-11",
+    "from": "2026-11-18",
+    "due": "2027-01-18",
+    "returned": false
+  },
+  {
+    "id": "ln-12",
+    "item": "it-15",
+    "person": "p-08",
+    "from": "2026-11-26",
+    "due": "2026-12-04",
+    "returned": false,
+    "notes": "Trade fair stand."
+  },
+  {
+    "id": "ln-13",
+    "item": "it-21",
+    "person": "p-09",
+    "from": "2026-06-02",
+    "due": "2026-06-05",
+    "returned": true
+  },
+  {
+    "id": "ln-14",
+    "item": "it-18",
+    "person": "p-12",
+    "from": "2026-10-20",
+    "due": "2026-11-20",
+    "returned": true
+  },
+  {
+    "id": "ln-15",
+    "item": "it-10",
+    "person": "p-01",
+    "from": "2026-11-25",
+    "due": "2026-12-05",
+    "returned": false,
+    "notes": "With the camera kit."
+  },
+  {
+    "id": "ln-16",
+    "item": "it-13",
+    "person": "p-03",
+    "from": "2026-05-11",
+    "due": "2026-05-12",
+    "returned": true
+  },
+  {
+    "id": "ln-17",
+    "item": "it-04",
+    "person": "p-02",
+    "from": "2026-04-01",
+    "due": "2026-04-30",
+    "returned": true,
+    "notes": "While the main laptop was repaired."
+  },
+  {
+    "id": "ln-18",
+    "item": "it-22",
+    "person": "p-06",
+    "from": "2026-11-01",
+    "due": "2027-02-01",
+    "returned": false
+  }
+]

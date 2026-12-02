@@ -1,0 +1,57 @@
+{
+  "title": "Event registration",
+  "logo": "",
+  "accent": "#0f766e",
+
+  "event": {
+    "title": "Acme community evening",
+    "start": "2027-03-18 18:00",
+    "end": "2027-03-18 21:00",
+    "timezone": "Europe/Amsterdam",
+    "place": "Acme Hall, Room 2, Example Street 1, Springfield",
+    "description": "An evening of short talks, demos and conversation with the Acme community.\nDrinks and a light dinner are included. Doors open at 17:45.",
+    "organiser": "The Acme events team",
+    "organiser_email": "events@example.com"
+  },
+
+  "show_seats_left": true,
+
+  "fields": [
+    { "name": "name", "label": "Full name", "type": "text", "required": true, "autocomplete": "name" },
+    { "name": "email", "label": "E-mail address", "type": "email", "required": true, "autocomplete": "email",
+      "help": "We send practical information about the event to this address." },
+    { "name": "organisation", "label": "Organisation", "type": "text", "required": false, "autocomplete": "organization" },
+    { "name": "dietary", "label": "Dietary needs", "type": "select", "required": false,
+      "options": ["None", "Vegetarian", "Vegan", "Gluten-free", "Lactose-free", "Other (we will ask you)"] },
+    { "name": "consent", "label": "Privacy", "type": "checkbox", "required": true,
+      "text": "I agree that my name and e-mail address are kept to organise this event and deleted afterwards." }
+  ],
+
+  "texts": {
+    "form": "Registration",
+    "attendees": "Attendees",
+    "register_title": "Register",
+    "register": "Register",
+    "join_waitlist": "Join the waitlist",
+    "sending": "Sending…",
+    "seats_left": "{n} seats left",
+    "one_seat_left": "1 seat left",
+    "full_badge": "Fully booked",
+    "full_text": "All seats are taken. Leave your details and we will let you know when a seat becomes free.",
+    "became_full": "The last seat was just taken. Would you like to join the waitlist instead?",
+    "closed": "Registration is closed.",
+    "required": "Please fill this in.",
+    "required_check": "Please tick this box to continue.",
+    "invalid_email": "Please enter a valid e-mail address, like name@example.com.",
+    "send_failed": "Your registration could not be sent. Please check your connection and try again.",
+    "done_title": "You are registered, {name}!",
+    "done_text": "We look forward to seeing you. Add the event to your calendar so you don't miss it.",
+    "waitlist_title": "You are on the waitlist, {name}",
+    "waitlist_text": "We will e-mail you as soon as a seat becomes free.",
+    "add_to_calendar": "Add to calendar",
+    "register_another": "Register someone else",
+    "when": "When",
+    "where": "Where",
+    "organiser": "Organiser"
+  }
+}

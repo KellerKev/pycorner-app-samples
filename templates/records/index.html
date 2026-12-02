@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Records</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" data-brand-logo alt="" hidden>
+    <span class="name" data-brand-name>Records</span>
+    <span class="db-title" id="db-title"></span>
+    <span class="spacer"></span>
+    <a class="btn small" id="design-btn" href="#/design" hidden>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>
+      <span>Design</span>
+    </a>
+  </header>
+  <div class="layout">
+    <aside class="side" id="side" aria-label="Tables"></aside>
+    <main class="main" id="main">
+      <div class="loading" aria-busy="true"><span class="spinner"></span> Loading…</div>
+    </main>
+  </div>
+</body>
+</html>

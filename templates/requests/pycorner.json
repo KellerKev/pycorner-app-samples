@@ -1,0 +1,7 @@
+{
+  "project": {
+    "name": "Requests & approvals",
+    "type": "web",
+    "description": "Leave, purchases, IT access and any other request type you define: people submit and follow their requests, approvers decide with a comment, totals and CSV export."
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote calculator</title>
+  <link rel="stylesheet" href="lib/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" data-brand-logo hidden alt="">
+    <span class="name" data-brand-name>Quote calculator</span>
+    <span class="spacer"></span>
+    <span class="badge" id="who" hidden></span>
+  </header>
+
+  <main class="container wide" id="app">
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" id="tab-build" aria-selected="true" data-view="build" data-text="tab_new">New quote</button>
+      <button type="button" role="tab" id="tab-mine" aria-selected="false" data-view="mine" data-text="tab_mine" hidden>My quotes</button>
+      <button type="button" role="tab" id="tab-all" aria-selected="false" data-view="all" data-text="tab_all" hidden>All quotes</button>
+    </div>
+
+    <!-- Building a quote -->
+    <section id="view-build" class="build" aria-labelledby="tab-build">
+      <div class="build-main">
+        <div class="card">
+          <div class="quote-head">
+            <div>
+              <div class="eyebrow" data-text="quote_number">Quote number</div>
+              <div class="quote-number" id="q-number"></div>
+            </div>
+            <div class="quote-dates">
+              <div class="field compact">
+                <label for="q-date" class="label-like" data-text="date">Date</label>
+                <input type="date" id="q-date">
+              </div>
+              <div class="field compact">
+                <span class="label-like" data-text="valid_until">Valid until</span>
+                <div class="valid-until" id="q-valid"></div>
+              </div>
+            </div>
+          </div>
+          <h2 class="section-title" data-text="customer">Customer</h2>
+          <div class="customer-grid" id="customer"></div>
+        </div>
+
+        <div class="card">
+          <div class="row items-head">
+            <h2 class="section-title" data-text="items">Items</h2>
+            <span class="spacer"></span>
+          </div>
+          <div class="items-cols" aria-hidden="true">
+            <span data-text="product">Product or service</span>
+            <span data-text="quantity">Quantity</span>
+            <span class="num" data-text="unit_price">Unit price</span>
+            <span class="num" data-text="line_total">Amount</span>
+            <span></span>
+          </div>
+          <ol class="items" id="items"></ol>
+          <p class="empty small" id="items-empty" data-text="empty_items">Add a product or service to start.</p>
+          <button type="button" class="btn" id="add-item"><span aria-hidden="true">+</span> <span data-text="add_item">Add item</span></button>
+        </div>
+
+        <div class="card">
+          <label for="q-notes" data-text="notes">Notes on this quote</label>
+          <textarea id="q-notes" rows="3"></textarea>
+        </div>
+      </div>
+
+      <aside class="build-side">
+        <div class="card summary">
+          <h2 class="section-title" data-text="summary">Summary</h2>
+          <div class="field extra" id="extra-wrap">
+            <label for="q-extra"><span data-text="extra_discount">Extra discount</span> <span class="hint">%</span></label>
+            <input type="number" id="q-extra" min="0" step="0.5" inputmode="decimal" placeholder="0">
+          </div>
+          <dl class="totals" id="totals"></dl>
+          <p class="tier-hint small" id="tier-hint" hidden></p>
+          <div class="total-big">
+            <span data-text="total_incl">Total incl. VAT</span>
+            <strong id="grand-total"></strong>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn primary block" id="save" data-text="save">Save quote</button>
+            <p class="signin-note small" id="signin-note" hidden></p>
+            <div class="row two">
+              <button type="button" class="btn" id="print" data-text="print">Print / save as PDF</button>
+              <button type="button" class="btn" id="copy" data-text="copy">Copy as text</button>
+            </div>
+            <button type="button" class="btn ghost block small" id="new-quote" data-text="new_quote">Start a new quote</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Saved quotes: mine, or all of them for editors -->
+    <section id="view-list" hidden>
+      <div class="grid stats" id="stats" hidden></div>
+      <div class="row list-tools">
+        <input type="search" id="search" aria-label="Search quotes" placeholder="Search quotes">
+        <select id="filter-status" aria-label="Status"></select>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="export" data-text="export_csv" hidden>Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="quotes-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty" id="list-empty" hidden></p>
+    </section>
+  </main>
+
+  <!-- The printed quote (filled just before printing) -->
+  <article class="doc" id="doc" aria-hidden="true"></article>
+</body>
+</html>

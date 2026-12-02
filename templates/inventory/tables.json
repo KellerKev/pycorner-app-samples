@@ -1,0 +1,4 @@
+{
+  "items":     { "add": "editors",   "read": "signed_in", "change": "editors" },
+  "movements": { "add": "signed_in", "read": "signed_in", "change": "editors" }
+}

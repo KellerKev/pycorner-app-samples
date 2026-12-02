@@ -1,0 +1,7 @@
+{
+  "project": {
+    "name": "Inventory & assets",
+    "type": "web",
+    "description": "A shared stock list for a team: items with locations and minimum quantities, check-out and check-in with history, low stock at a glance, CSV import and export, and printable QR labels."
+  }
+}

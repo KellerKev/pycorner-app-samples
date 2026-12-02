@@ -1,0 +1,3 @@
+{
+  "responses": { "add": "anyone", "read": "editors", "change": "editors" }
+}

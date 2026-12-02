@@ -10,3 +10,9 @@ for d in */; do
   (cd "$d" && zip -qr "../dist/$d.zip" . -x '.*' '__pycache__/*' 'node_modules/*')
   echo "dist/$d.zip"
 done
+for d in templates/*/; do
+  d="${d%/}"
+  [ -f "$d/pycorner.json" ] || continue
+  (cd "$d" && zip -qr "../../dist/template-$(basename "$d").zip" . -x '.*' 'tests/*')
+  echo "dist/template-$(basename "$d").zip"
+done

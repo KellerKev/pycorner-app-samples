@@ -1,0 +1,7 @@
+{
+  "project": {
+    "name": "Slides",
+    "type": "web",
+    "description": "Presentations written in Markdown: themes, two columns, highlighted code, charts from CSV, live audience polls with a QR code, overview, speaker view and print to PDF."
+  }
+}

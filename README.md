@@ -13,6 +13,27 @@ one app.
 | [`web-custom-wasm/`](web-custom-wasm/) | Ships its own `.wasm` (with its source) and uses `/pycorner.js` | `web` |
 | [`web-touchdown-lab/`](web-touchdown-lab/) | A closed-loop lander test bench: deterministic multi-rate simulation in Pyodide, editable flight computer, fault injection, Monte Carlo verification, a learned engine model; AI, leaderboard, save and tunnel through `/pycorner.js` | `web` |
 
+## Templates: internal apps and office tools
+
+Ready-to-use apps to copy, change and rebrand, in [`templates/`](templates/). Plain HTML and
+JavaScript, no build step; texts, fields, colours and logo live in each one's `app.config.json`,
+and an install from a marketplace picks up the storefront's brand. Opened outside the platform
+they run in demo mode, with everything kept in the browser. How they are built: [`templates/SPEC.md`](templates/SPEC.md).
+
+| Template | Replaces | Data |
+|---|---|---|
+| [`survey/`](templates/survey/) | Google Forms, SurveyMonkey: questions from the config, one per screen, results with charts and NPS, CSV | shared table |
+| [`registration/`](templates/registration/) | Event sign-up with a capacity, waitlist, calendar file, check-in | shared tables |
+| [`poll/`](templates/poll/) | Live polls for meetings: vote on a phone, live bars, presenter view with a QR code | shared tables |
+| [`inventory/`](templates/inventory/) | The stock spreadsheet: items, low stock, check-out and check-in, CSV, QR labels | shared tables |
+| [`requests/`](templates/requests/) | Leave, purchase and access requests with an approvals queue | shared tables |
+| [`inspection/`](templates/inspection/) | Paper checklists: site walks and vehicle checks on a phone, photos, signature, works offline | browser + shared table |
+| [`quote/`](templates/quote/) | The pricing spreadsheet: line items, discounts, VAT, a printable quote | shared table |
+| [`slides/`](templates/slides/) | PowerPoint for people who write: Markdown to slides, charts, live polls, speaker view | the app's file + votes |
+| [`docs/`](templates/docs/) | Word, Google Docs: rich text, .docx import, export, AI help | shared table or browser |
+| [`sheets/`](templates/sheets/) | Excel, Google Sheets: formulas, several sheets, .xlsx import and export, charts | browser or shared table |
+| [`records/`](templates/records/) | MS Access, Airtable: tables, forms, links, views, reports, import from Excel | browser, shared or the app's files |
+
 ## Upload one
 
 **In the browser:** zip the folder and use **New project → Import an app**.
