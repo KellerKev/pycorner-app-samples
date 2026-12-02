@@ -1,0 +1,1 @@
+{"project": {"name": "Machine telemetry (tunnel, mock data)", "type": "web", "description": "Live readings from a machine on your own network over a raw TCP tunnel, with an alarm line. A simulated machine until you connect yours."}}

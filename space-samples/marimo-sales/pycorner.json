@@ -1,0 +1,1 @@
+{"project": {"name": "Sales dashboard (marimo)", "type": "marimo", "description": "The sales dashboard as a reactive marimo notebook in the browser: change the period or the slider and the cells that depend on it run again."}}

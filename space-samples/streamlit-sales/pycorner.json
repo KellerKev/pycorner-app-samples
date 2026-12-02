@@ -1,0 +1,1 @@
+{"project": {"name": "Sales dashboard (Streamlit)", "type": "stlite", "description": "The sales dashboard in Streamlit, on Pyodide in the browser: periods, metrics, a bar chart and a what-if slider."}}

@@ -1,0 +1,1 @@
+{"project": {"name": "Warehouse stock (tunnel, mock data)", "type": "stlite", "description": "How an app reads a database inside your own network through the tunnel agent, without an open port or a password in the browser. Shows mock data until you connect your own."}}

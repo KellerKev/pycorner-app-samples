@@ -1,0 +1,1 @@
+{"project": {"name": "Sales data, step by step (Jupyter)", "type": "jupyterlite", "description": "A JupyterLite notebook in the browser: load the sales data with pandas, group it by quarter, compute growth and draw a chart."}}
