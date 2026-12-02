@@ -11,6 +11,7 @@ one app.
 | [`web-duckdb-wasm/`](web-duckdb-wasm/) | DuckDB-Wasm in plain JavaScript: drop a CSV/Parquet file, query it | `web` |
 | [`web-pyodide-duckdb/`](web-pyodide-duckdb/) | An app that brings its own runtime: boots Pyodide, installs DuckDB, runs `analysis.py` | `web` |
 | [`web-custom-wasm/`](web-custom-wasm/) | Ships its own `.wasm` (with its source) and uses `/pycorner.js` | `web` |
+| [`web-touchdown-lab/`](web-touchdown-lab/) | A closed-loop lander test bench: deterministic multi-rate simulation in Pyodide, editable flight computer, fault injection, Monte Carlo verification, a learned engine model; AI, leaderboard, save and tunnel through `/pycorner.js` | `web` |
 
 ## Upload one
 

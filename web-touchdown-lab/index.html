@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touchdown Lab</title>
+  <meta name="description" content="A closed-loop lander test bench that runs entirely in your browser: a deterministic multi-rate simulation in Python, a flight computer you edit, fault injection, Monte Carlo verification and a learned engine model.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e131d'/%3E%3Cpath d='M16 6l5 9h-10z' fill='%23e6ebf3'/%3E%3Cpath d='M11 15l-3 7M21 15l3 7' stroke='%23e6ebf3' stroke-width='2'/%3E%3Cpath d='M14 17h4l-2 8z' fill='%23ff8a3d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#131a27"/><path d="M16 6l5 9h-10z" fill="#e6ebf3"/><path d="M11 15l-3 7M21 15l3 7" stroke="#e6ebf3" stroke-width="2" stroke-linecap="round"/><path d="M14 17h4l-2 8z" fill="#ff8a3d"/></svg>
+    Touchdown Lab <small>closed-loop test bench</small>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="bench" class="on">Bench</button>
+    <button data-tab="fc">Flight computer</button>
+    <button data-tab="verify">Verify</button>
+    <button data-tab="learn">Learn</button>
+    <button data-tab="system">System</button>
+    <button data-tab="dash">Dashboard</button>
+    <button data-tab="hw">Hardware</button>
+  </nav>
+  <div class="status"><span class="dot" id="pydot"></span><span id="pystatus">Starting Python…</span></div>
+</header>
+
+<main>
+  <!-- BENCH ------------------------------------------------------------------------- -->
+  <section class="tab on" id="tab-bench">
+    <div class="lead"><h1>Fly it</h1><p>Python simulates every millisecond. Your flight computer only sees the sensors.</p></div>
+    <div class="grid bench">
+      <div class="panel stage">
+        <canvas class="scene" id="scene"></canvas>
+        <div class="hud" id="hud"></div>
+        <div class="banner hidden" id="banner"></div>
+        <div class="verdict hidden" id="verdict"></div>
+        <div class="transport">
+          <button class="btn primary" id="fly"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Fly</button>
+          <button class="btn" id="pause" disabled><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+          <div class="seg" id="speed"><button data-s="1" class="on">1×</button><button data-s="3">3×</button><button data-s="10">10×</button><button data-s="40">40×</button></div>
+          <input type="range" id="scrub" min="0" max="1000" value="0" disabled>
+          <span class="time" id="clock">0.0 s</span>
+        </div>
+        <div class="statline" id="statline"><span class="faint">Press Fly. The whole flight is computed first, then played back at the speed you pick.</span></div>
+      </div>
+      <div class="side">
+        <div class="panel"><h3>Dashboard <span class="faint" style="text-transform:none;letter-spacing:0">· from dashboard.json</span></h3><div class="widgets" id="widgets" style="margin-top:10px"></div></div>
+      </div>
+    </div>
+    <div class="grid below">
+      <div class="panel"><h3>Scenario</h3>
+        <div class="pad stack">
+          <div class="row"><label class="inline">Seed <input type="number" id="seed" value="1" min="0"></label>
+            <button class="btn ghost" id="reseed" title="A new seed">⟳ New</button></div>
+          <label class="inline"><input type="checkbox" id="dispersed"> Dispersed: start, wind and vehicle drawn from the seed</label>
+          <p class="note" style="margin:0">Same seed, same flight, bit for bit. Every model has its own random stream.</p>
+        </div>
+      </div>
+      <div class="panel"><h3>Inject faults</h3><div class="pad" id="faults"></div></div>
+      <div class="panel"><h3>Events</h3><div class="pad events" id="events"><div><span></span><span class="faint">Nothing yet.</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- FLIGHT COMPUTER -------------------------------------------------------------- -->
+  <section class="tab" id="tab-fc">
+    <div class="lead"><h1>Flight computer</h1><p>Plain Python. Apply flies it on the bench.</p></div>
+    <div class="grid fcgrid">
+      <div>
+        <div class="editor" id="fc-editor"></div>
+        <div class="err hidden" id="fc-err"></div>
+      </div>
+      <div class="side">
+        <div class="panel pad stack">
+          <div class="row">
+            <button class="btn primary" id="fc-apply">Apply and fly</button><span class="kbd">Ctrl</span><span class="kbd">Enter</span>
+          </div>
+          <div class="row">
+            <button class="btn" id="fc-save">Save to project</button>
+            <button class="btn ghost" id="fc-download">Download</button>
+            <button class="btn ghost" id="fc-reset">Reset</button>
+          </div>
+          <div class="note" id="fc-note"></div>
+        </div>
+        <div class="panel"><h3>Ask AI to change it <span class="pc-only" id="ai-only">on PyCorner</span></h3>
+          <div class="pad stack">
+            <textarea class="prompt" id="ai-prompt" placeholder="e.g. The altimeter can read high. Cross-check it with nav_alt and ignore it when they disagree."></textarea>
+            <div class="row"><button class="btn" id="ai-go">Rewrite the flight computer</button><span class="note" id="ai-note"></span></div>
+          </div>
+        </div>
+        <div class="panel api"><h3>What it sees</h3>
+          <div class="pad">
+            <code>step(t, s)</code> returns <code>{"throttle": 0..1, "torque": -1..1}</code>. Extra numbers become telemetry.
+            <dl>
+              <dt>alt</dt><dd>radar altitude, m (None in a dropout)</dd>
+              <dt>nav_alt</dt><dd>navigation altitude, m, ±3 m</dd>
+              <dt>x, vx</dt><dd>offset from the pad, m and m/s</dd>
+              <dt>vy</dt><dd>vertical speed, m/s</dd>
+              <dt>theta, omega</dt><dd>tilt, rad, and its rate</dd>
+              <dt>accel</dt><dd>acceleration along the engine, m/s²</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFY ----------------------------------------------------------------------- -->
+  <section class="tab" id="tab-verify">
+    <div class="lead"><h1>Verify</h1><p>Hundreds of dispersed flights against the landing requirements. Click any one to replay it.</p></div>
+    <div class="panel pad row" style="margin-bottom:14px">
+      <label class="inline">Flights <input type="number" id="v-runs" value="60" min="1" max="1000"></label>
+      <label class="inline">First seed <input type="number" id="v-seed" value="1000" min="0"></label>
+      <label class="inline">Fault chance <input type="range" id="v-fault" min="0" max="100" value="30" style="width:120px"> <span class="num" id="v-fault-v">30%</span></label>
+      <button class="btn primary" id="v-go">Run campaign</button>
+      <button class="btn hidden" id="v-stop">Stop</button>
+      <div class="progress"><i id="v-bar"></i></div>
+      <span class="note num" id="v-note"></span>
+    </div>
+    <div class="grid kpis" id="v-kpis"></div>
+    <div class="grid vgrid">
+      <div class="panel"><h3>Touchdown speed against miss distance</h3><div class="pad"><canvas class="scatter" id="v-scatter"></canvas>
+        <div class="legend" style="margin-top:6px"><span><i style="background:var(--ok);height:8px;width:8px;border-radius:50%"></i>landed</span><span><i style="background:var(--bad);height:8px;width:8px;border-radius:50%"></i>failed</span><span><i style="background:#ffffff33;height:8px"></i>requirement box</span></div></div></div>
+      <div class="panel"><h3>Flights</h3><div class="tablewrap"><table id="v-table"><thead><tr><th>Seed</th><th>Fault</th><th>Result</th><th>vy</th><th>vx</th><th>Tilt</th><th>Miss</th><th>Fuel</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+  </section>
+
+  <!-- LEARN ------------------------------------------------------------------------ -->
+  <section class="tab" id="tab-learn">
+    <div class="lead"><h1>Learn the engine</h1><p>A gray-box model: physics gives the shape, the flight data gives the numbers.</p></div>
+    <div class="grid lgrid">
+      <div class="side">
+        <div class="panel pad stack">
+          <div class="num" style="font-size:13px;color:#c9d1dc">T[k+1] = a·T[k] + b·u[k]</div>
+          <p class="note" style="margin:0">Fitted with NumPy least squares on the first seconds of the last bench flight, then run beside the rest. When reality leaves the model, something broke.</p>
+          <label class="inline">Learn from the first <input type="number" id="l-until" value="15" min="3" max="120"> s</label>
+          <div class="row"><button class="btn primary" id="l-go">Fit the model</button><button class="btn ghost" id="l-demo">Fly with an engine fault first</button></div>
+          <span class="note" id="l-note"></span>
+        </div>
+        <div class="panel hidden" id="l-result"></div>
+      </div>
+      <div class="panel"><h3>Thrust: measured and predicted</h3><div class="pad"><canvas class="big" id="l-chart"></canvas>
+        <div class="legend" id="l-legend"></div>
+        <div class="sub">Residual: measured minus model, with the alarm threshold</div><canvas class="mid" id="l-resid"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- SYSTEM ----------------------------------------------------------------------- -->
+  <section class="tab" id="tab-system">
+    <div class="lead"><h1>The system</h1><p>Nine models, each at its own rate, on one event-driven clock in whole microseconds.</p></div>
+    <div class="grid sgrid">
+      <div class="panel pad"><svg class="diagram" id="diagram" viewBox="0 0 1000 440"></svg></div>
+      <div class="side">
+        <div class="panel"><h3>Rates <span class="faint" style="text-transform:none;letter-spacing:0">· wiring.json</span></h3>
+          <div class="pad"><table class="rates" id="rates"></table><p class="note">Change a rate and fly again. The flight computer's rate is RATE_HZ in its code.</p></div></div>
+        <div class="panel"><h3>Determinism</h3>
+          <div class="pad stack">
+            <p class="note" style="margin:0">Fly the same seed twice and compare a hash of every telemetry sample.</p>
+            <button class="btn" id="det-go">Fly twice and compare</button>
+            <div id="det-out" class="stack"></div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -------------------------------------------------------------------- -->
+  <section class="tab" id="tab-dash">
+    <div class="lead"><h1>Dashboard</h1><p>The bench panel is plain JSON. Any telemetry column works, including your own <code class="num">fc_</code> values.</p></div>
+    <div class="grid fcgrid">
+      <div><div class="editor short" id="dash-editor"></div><div class="err hidden" id="dash-err"></div></div>
+      <div class="side"><div class="panel pad stack">
+        <div class="row"><button class="btn primary" id="dash-apply">Apply</button><button class="btn ghost" id="dash-reset">Reset</button></div>
+        <p class="note" style="margin:0">Widget types: <code class="num">value</code>, <code class="num">bar</code>, <code class="num">text</code>, <code class="num">chart</code>.</p>
+        <div class="note" id="dash-cols"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- HARDWARE --------------------------------------------------------------------- -->
+  <section class="tab" id="tab-hw">
+    <div class="lead"><h1>Hardware</h1><p>Stream the flight to a real device on your own network, through a PyCorner tunnel.</p></div>
+    <div class="grid sgrid">
+      <div class="panel pad stack">
+        <div class="row">
+          <label class="inline">Tunnel <input type="text" id="hw-name" value="rig" style="width:140px"></label>
+          <button class="btn primary" id="hw-go">Connect</button>
+          <span class="pc-only" id="hw-only">on PyCorner</span>
+          <span class="note" id="hw-note"></span>
+        </div>
+        <p class="note" style="margin:0">While connected, every telemetry sample of a bench playback goes out as one line of JSON. Whatever the device sends back appears below.</p>
+        <div class="events" id="hw-log" style="max-height:320px"><div><span></span><span class="faint">Not connected.</span></div></div>
+      </div>
+      <div class="side"><div class="panel api"><h3>Setting it up</h3><div class="pad">
+        <ol style="margin:0;padding-left:18px;color:var(--muted);font-size:13px">
+          <li>Run the PyCorner agent on a machine next to the device.</li>
+          <li>In the app's Resources, add a Raw TCP tunnel named <code>rig</code> to the device's host and port.</li>
+          <li>Connect here and fly. No ports open on your side, no server in between that keeps the data.</li>
+        </ol>
+        <p class="note">One line per sample:</p>
+        <pre class="num" style="font-size:11px;white-space:pre-wrap;color:#c9d1dc;margin:0">{"t": 12.35, "y": 412.7, "vy": -18.2, "theta_deg": 3.1, "throttle_cmd": 0.41, ...}</pre>
+      </div></div></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

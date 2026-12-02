@@ -1,0 +1,148 @@
+{
+  "about": "The system under test: which models run, how often, and what flows between them. Rates are in Hz; the flight computer's rate comes from RATE_HZ in controller.py.",
+  "models": [
+    {
+      "id": "faults",
+      "kind": "FaultInjector",
+      "rate_hz": null,
+      "label": "Fault injector",
+      "group": "test",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "wind",
+      "kind": "Wind",
+      "rate_hz": 10,
+      "label": "Wind",
+      "group": "world",
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "engine",
+      "kind": "Engine",
+      "rate_hz": 200,
+      "label": "Engine",
+      "group": "plant",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "dynamics",
+      "kind": "Dynamics",
+      "rate_hz": 200,
+      "label": "Rigid body",
+      "group": "plant",
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "altimeter",
+      "kind": "Altimeter",
+      "rate_hz": 50,
+      "label": "Radar altimeter",
+      "group": "sensor",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "imu",
+      "kind": "Imu",
+      "rate_hz": 100,
+      "label": "IMU",
+      "group": "sensor",
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "nav",
+      "kind": "Nav",
+      "rate_hz": 10,
+      "label": "Navigation",
+      "group": "sensor",
+      "col": 2,
+      "row": 2
+    },
+    {
+      "id": "fc",
+      "kind": "FlightComputer",
+      "rate_hz": 20,
+      "label": "Flight computer",
+      "group": "control",
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "telemetry",
+      "kind": "Telemetry",
+      "rate_hz": 20,
+      "label": "Telemetry",
+      "group": "test",
+      "col": 3,
+      "row": 2
+    }
+  ],
+  "links": [
+    [
+      "faults",
+      "engine",
+      "fault events"
+    ],
+    [
+      "wind",
+      "dynamics",
+      "wind"
+    ],
+    [
+      "engine",
+      "dynamics",
+      "thrust"
+    ],
+    [
+      "dynamics",
+      "altimeter",
+      "height"
+    ],
+    [
+      "dynamics",
+      "imu",
+      "attitude"
+    ],
+    [
+      "dynamics",
+      "nav",
+      "position"
+    ],
+    [
+      "altimeter",
+      "fc",
+      "alt"
+    ],
+    [
+      "imu",
+      "fc",
+      "attitude"
+    ],
+    [
+      "nav",
+      "fc",
+      "nav fix"
+    ],
+    [
+      "fc",
+      "engine",
+      "throttle"
+    ],
+    [
+      "fc",
+      "dynamics",
+      "torque"
+    ],
+    [
+      "fc",
+      "telemetry",
+      "all signals"
+    ]
+  ]
+}

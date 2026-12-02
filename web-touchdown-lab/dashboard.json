@@ -1,0 +1,16 @@
+{
+  "about": "The bench dashboard. Each widget shows telemetry signals (any column, including fc_<name> values your flight computer returns). Types: value, bar, text, chart.",
+  "widgets": [
+    {"type": "value", "label": "Altitude", "signal": "y", "unit": "m", "digits": 1},
+    {"type": "value", "label": "Vertical speed", "signal": "vy", "unit": "m/s", "digits": 2, "warn_below": -20},
+    {"type": "value", "label": "Horizontal speed", "signal": "vx", "unit": "m/s", "digits": 2},
+    {"type": "value", "label": "Tilt", "signal": "theta_deg", "unit": "°", "digits": 1},
+    {"type": "bar", "label": "Throttle", "signal": "throttle_cmd", "min": 0, "max": 1},
+    {"type": "bar", "label": "Fuel", "signal": "fuel", "min": 0, "max": 140, "unit": "kg", "warn_below": 25},
+    {"type": "text", "label": "Phase", "signal": "phase"},
+    {"type": "chart", "label": "Altitude: truth and radar", "signals": ["y", "alt"], "unit": "m"},
+    {"type": "chart", "label": "Vertical speed and its target", "signals": ["vy", "fc_vy_ref"], "unit": "m/s"},
+    {"type": "chart", "label": "Tilt and its target", "signals": ["theta_deg", "fc_theta_ref_deg"], "unit": "°"},
+    {"type": "chart", "label": "Engine: command and thrust", "signals": ["throttle_cmd", "thrust"], "unit": "", "normalise": true}
+  ]
+}

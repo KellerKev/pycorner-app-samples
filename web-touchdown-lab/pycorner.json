@@ -1,0 +1,1 @@
+{"project": {"name": "Touchdown Lab", "type": "web", "description": "A closed-loop lander test bench that runs entirely in the browser: a deterministic multi-rate simulation in Python, a flight computer you edit, fault injection, Monte Carlo verification and a learned engine model."}}
