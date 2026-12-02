@@ -21,7 +21,8 @@ The app does not send e-mails itself: copy the addresses into your own mail prog
    and the words under `texts`.
 2. **Fields**: edit `fields`. Each has a `name` (short, no spaces), `label`, `type` (`text`,
    `email`, `tel`, `longtext`, `select` with `options`, `checkbox` with `text`) and `required`.
-3. **Seats**: change `"limit": 40` of `attendees` in `tables.json`.
+3. **Seats**: change `"limit": 40` of `attendees` in `tables.json`. Registrations are deleted 180 days after they came
+   (`"keep_days": 180`); change or remove it.
 4. **Colour**: `accent` is the highlight colour (`#rrggbb`).
 5. **Logo**: put an image in the folder and set `"logo": "logo.png"`, or leave it empty for the
    name only. A storefront's own brand replaces name, logo and colour when the app is installed.

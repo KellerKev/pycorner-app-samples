@@ -1,4 +1,15 @@
 {
-  "attendees": { "add": "anyone", "read": "editors", "change": "editors", "limit": 40 },
-  "waitlist":  { "add": "anyone", "read": "editors", "change": "editors" }
+  "attendees": {
+    "add": "anyone",
+    "read": "editors",
+    "change": "editors",
+    "limit": 40,
+    "keep_days": 180
+  },
+  "waitlist": {
+    "add": "anyone",
+    "read": "editors",
+    "change": "editors",
+    "keep_days": 180
+  }
 }

@@ -25,6 +25,8 @@ edit the app can read them. They see a **Results** switch in the header with:
 
 Keep a question's `id` once answers come in: the results are matched by it. To stop collecting
 answers, set a `limit` on `responses` in `tables.json` (the form then says it is full).
+Answers are deleted 365 days after they came (`"keep_days": 365`): change the number, or remove
+the line to keep them until you delete them.
 
 ## Files
 
