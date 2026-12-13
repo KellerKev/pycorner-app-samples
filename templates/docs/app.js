@@ -29,6 +29,7 @@ function DEFAULT_TEXTS() {
     shared_note: "Documents are shared with everybody who is signed in to this app.",
     too_big: "This document is too big ({size} KB; at most {limit} KB). Make the pictures smaller or split it into two documents.",
     ai_demo: "AI help works when the app runs on its platform, not in demo mode.",
+    ai_temporary: "AI help comes with a paid plan. Sign up free to keep this copy, then upgrade to use it.",
     ai_off: "AI help is switched off for this app.",
   };
 }
@@ -686,7 +687,9 @@ const PROMPTS = {
 const languages = config.languages || ["English", "German", "French", "Spanish", "Italian", "Dutch"];
 $("#aiLanguages").innerHTML = languages.map((l) => `<button type="button" role="menuitem" data-ai="translate" data-lang="${esc(l)}">${esc(l)}</button>`).join("");
 if (!AI_READY) {
-  $("#aiNote").textContent = AI_ON ? T.ai_demo : T.ai_off;
+  // A try-out copy on the platform (sdk.temporary) has AI once it is kept on a paid plan: say that,
+  // not "demo mode", so nobody thinks the app has no AI
+  $("#aiNote").textContent = !AI_ON ? T.ai_off : sdk.temporary ? T.ai_temporary : T.ai_demo;
   $("#aiNote").hidden = false;
   for (const b of $("#aiMenu").querySelectorAll("button")) b.disabled = true;
   $("#aiBtn").classList.add("muted-btn");
