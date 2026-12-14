@@ -1,5 +1,5 @@
 // Tests for the check against the old file. Run: node tests/reconcile.test.mjs
-import { findHeader, mapColumns, pickSheet, compareTable, allMatch, summary, toNum } from "../reconcile.js";
+import { findHeader, mapColumns, pickSheet, compareTable, allMatch, summary, toNum, isTotalsLabel } from "../reconcile.js";
 
 let passed = 0, failed = 0;
 const eq = (name, got, want) => {
@@ -60,6 +60,12 @@ eq("summary at", s.at, "2026-01-31T09:00:00");
 
 eq("no header", compareTable(uren, [["a", "b"], [1, 2]], app).header, -1);
 eq("no table", allMatch([]), false);
+
+eq("totals label", isTotalsLabel("Totaal:"), true);
+eq("totals label summe", isTotalsLabel(" Summe "), true);
+eq("totals label grand", isTotalsLabel("Grand total"), true);
+eq("not totals", isTotalsLabel("Totalbetrag Mai"), false);
+eq("not totals empty", isTotalsLabel(undefined), false);
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

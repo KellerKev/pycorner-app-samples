@@ -8,6 +8,8 @@
 
 export const norm = (s) => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 const TOTAL_RE = /^(totaal|totalen|total|totals|sum|summe|gesamt|gesamtsumme|grand ?total)$/i;
+/** A cell that labels a totals row ("Total", "Totaal:", "Summe"), as the first import left those out. */
+export const isTotalsLabel = (v) => TOTAL_RE.test(String(v ?? "").trim().replace(/[:.]$/, ""));
 const NUMERIC = new Set(["number", "money"]);
 const CENT = 0.005;
 
@@ -87,8 +89,7 @@ export function compareTable(table, sheetRows, appRows, key = "") {
   for (const row of sheetRows.slice(h + 1)) {
     const cells = mapped.map((x) => row?.[x.c]);
     if (isBlank(cells)) continue;
-    const lead = text(row?.[first.c]);
-    if (TOTAL_RE.test(lead.replace(/[:.]$/, ""))) continue;        // a totals row, as the import left out
+    if (isTotalsLabel(text(row?.[first.c]))) continue;            // a totals row, as the import left out
     old.push(Object.fromEntries(mapped.map((x) => [x.f.name, row?.[x.c]])));
   }
   out.old_rows = old.length;

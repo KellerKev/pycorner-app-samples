@@ -7,6 +7,7 @@ import { icon, typeIcon } from "./icons.js";
 import { coerce, isEmpty, toNumber, toDate, toDateTime, toBool, displayText, SEARCHABLE } from "./fields.js";
 import { valueOf, toObjects, slug } from "./store.js";
 import { openDialog } from "./widgets.js";
+import { findHeader, pickSheet, isTotalsLabel } from "./reconcile.js";
 
 // ─── SheetJS, loaded on demand ──────────────────────────────────────────────
 
@@ -126,6 +127,7 @@ export function importDialog({ store, links, onDone }) {
   const table = store.table;
   const fields = table.fields.filter((f) => f.formula === undefined);     // calculated fields work themselves out
   let sheets = [], sheet = 0, headerRow = true, mapping = [];
+  let start = 0;                   // the row with the column names: rows above it (a title) are left out
   let running = null;              // AbortController while rows are being added
 
   const d = openDialog({
@@ -152,9 +154,9 @@ export function importDialog({ store, links, onDone }) {
     try {
       sheets = await readTableFile(file);
       if (!sheets.length) throw new Error("This file has no rows.");
-      sheet = 0;
+      sheet = Math.max(0, pickSheet(sheets, table));      // the sheet named like this table, if any
       headerRow = true;
-      mapping = guessMapping(fields, sheets[0].rows[0]);
+      locate();
       drop.hidden = true;
       box.hidden = false;
       box.dataset.file = file.name;
@@ -166,12 +168,22 @@ export function importDialog({ store, links, onDone }) {
     }
   });
 
+  // An old workbook often has a title above the table: start at the row that names this
+  // table's fields, the way the first import did.
+  function locate() {
+    const h = findHeader(sheets[sheet].rows, fields);
+    start = h > 0 ? h : 0;
+    mapping = guessMapping(fields, sheets[sheet].rows[start] || []);
+  }
   const header = () => {
-    const first = sheets[sheet].rows[0] || [];
+    const first = sheets[sheet].rows[start] || [];
     const width = Math.max(...sheets[sheet].rows.slice(0, 50).map((r) => r.length));
     return Array.from({ length: width }, (_, i) => (headerRow && !isEmpty(first[i]) ? String(first[i]) : `Column ${colName(i)}`));
   };
-  const body = () => sheets[sheet].rows.slice(headerRow ? 1 : 0);
+  // a totals row at the foot of an old table ("Total" in its first filled cell) is not a row of data
+  const isTotals = (r) => isTotalsLabel((r || []).find((c) => !isEmpty(c)));
+  const raw = () => sheets[sheet].rows.slice(start + (headerRow ? 1 : 0));
+  const body = () => raw().filter((r) => !isTotals(r));
 
   /** The file's rows as field values, plus the problems found. */
   function convert(limit = Infinity) {
@@ -207,7 +219,9 @@ export function importDialog({ store, links, onDone }) {
         <div class="imp-file">${icon("table")} <strong>${esc(box.dataset.file)}</strong>
           <span class="muted">· ${body().length} rows</span></div>
         ${sheets.length > 1 ? `<label class="inline">Sheet <select id="imp-sheet">${sheets.map((s, i) => `<option value="${i}"${i === sheet ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>` : ""}
-        <label class="inline check"><input type="checkbox" id="imp-header"${headerRow ? " checked" : ""}> First row has the column names</label>
+        <label class="inline check"><input type="checkbox" id="imp-header"${headerRow ? " checked" : ""}> ${start ? "This row has" : "First row has"} the column names</label>
+        ${start ? `<span class="muted small">${start} row${start === 1 ? "" : "s"} above it (a title) left out</span>` : ""}
+        ${raw().length > body().length ? `<span class="muted small">totals row left out</span>` : ""}
       </div>
       <h3>Which column goes into which field?</h3>
       <div class="imp-grid">${fields.map((f, i) => `
@@ -235,8 +249,8 @@ export function importDialog({ store, links, onDone }) {
         <button type="button" class="btn" data-close>Cancel</button>
         <button type="button" class="btn primary" id="imp-go"${usable ? "" : " disabled"}>${icon("upload")} Add ${usable} row${usable === 1 ? "" : "s"}</button>
       </div>`;
-    box.querySelector("#imp-sheet")?.addEventListener("change", (e) => { sheet = Number(e.target.value); mapping = guessMapping(fields, sheets[sheet].rows[0]); renderMap(); });
-    box.querySelector("#imp-header").addEventListener("change", (e) => { headerRow = e.target.checked; if (headerRow) mapping = guessMapping(fields, sheets[sheet].rows[0]); renderMap(); });
+    box.querySelector("#imp-sheet")?.addEventListener("change", (e) => { sheet = Number(e.target.value); locate(); renderMap(); });
+    box.querySelector("#imp-header").addEventListener("change", (e) => { headerRow = e.target.checked; if (headerRow) mapping = guessMapping(fields, sheets[sheet].rows[start] || []); renderMap(); });
     for (const sel of box.querySelectorAll("[data-map]")) sel.addEventListener("change", () => { mapping[Number(sel.dataset.map)] = Number(sel.value); renderMap(); });
     box.querySelector("#imp-go").addEventListener("click", () => run(all.out.filter((r) => !r.lacks).map((r) => r.data)));
   }
