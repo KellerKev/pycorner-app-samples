@@ -49,6 +49,12 @@
           "type": "date"
         },
         {
+          "name": "age_years",
+          "label": "Age (years)",
+          "type": "number",
+          "formula": "IF(ISBLANK([purchased]), \"\", DATEDIF([purchased], TODAY(), \"y\"))"
+        },
+        {
           "name": "serial",
           "label": "Serial number",
           "type": "text"
@@ -165,6 +171,24 @@
           "name": "returned",
           "label": "Returned",
           "type": "bool"
+        },
+        {
+          "name": "days_out",
+          "label": "Days out",
+          "type": "number",
+          "formula": "IF([returned], \"\", TODAY() - [from])"
+        },
+        {
+          "name": "overdue",
+          "label": "Overdue",
+          "type": "bool",
+          "formula": "AND(NOT([returned]), NOT(ISBLANK([due])), [due] < TODAY())"
+        },
+        {
+          "name": "item_value",
+          "label": "Item value",
+          "type": "money",
+          "formula": "[item.value]"
         },
         {
           "name": "notes",

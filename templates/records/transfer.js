@@ -124,7 +124,7 @@ function guessMapping(fields, header) {
  */
 export function importDialog({ store, links, onDone }) {
   const table = store.table;
-  const fields = table.fields;
+  const fields = table.fields.filter((f) => f.formula === undefined);     // calculated fields work themselves out
   let sheets = [], sheet = 0, headerRow = true, mapping = [];
   let running = null;              // AbortController while rows are being added
 

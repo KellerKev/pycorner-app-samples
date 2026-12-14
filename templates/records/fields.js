@@ -44,6 +44,15 @@ export function currencySymbol() {
 export const formatMoney = (n) => moneyFormat.format(n);
 export const formatNumber = (n) => numberFormat.format(n);
 
+/** A big number made short for a figure: 12.9K, €4.2M (in full under 10,000). */
+export function formatCompact(n, money = false) {
+  if (Math.abs(n) < 10000) return money ? formatMoney(n) : formatNumber(Math.round(n * 100) / 100);
+  try {
+    return new Intl.NumberFormat(formats.locale, { notation: "compact", maximumFractionDigits: 1,
+      ...(money ? { style: "currency", currency: formats.currency } : {}) }).format(n);
+  } catch { return money ? formatMoney(n) : formatNumber(n); }
+}
+
 // ─── empty values and plain text ─────────────────────────────────────────────
 
 export const isEmpty = (v) => v === undefined || v === null || v === "" || (typeof v === "number" && Number.isNaN(v));

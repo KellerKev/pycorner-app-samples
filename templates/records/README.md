@@ -51,6 +51,51 @@ The whole app is defined by `records.json`:
   Sort: `"due"` (ascending), `"-due"` (descending), or a list such as `["team", "name"]`.
   The easiest way: set a search, filters and a sort in the list, then choose **Save view**.
 
+## Calculated fields (`formula`)
+
+A field with a `formula` is worked out from its row, so it is never typed in or out of date:
+
+```json
+{"name": "total", "label": "Total", "type": "money", "formula": "[qty] * [price]"},
+{"name": "overdue", "label": "Overdue", "type": "bool", "formula": "AND(NOT([returned]), [due] < TODAY())"},
+{"name": "item_value", "label": "Item value", "type": "money", "formula": "[item.value]"}
+```
+
+- `[field]` reads a field of the same row; `[link.field]` reads a field of the row a link points at.
+- It reads like a spreadsheet: `+ - * / ^ % &`, comparisons, `IF`, `IFS`, `IFERROR`, `AND`, `OR`,
+  `NOT`, `SUM`, `AVERAGE`, `MIN`, `MAX`, `ROUND`, text (`CONCAT`, `TEXTJOIN`, `LEFT`, `UPPER`, `TRIM`,
+  `SUBSTITUTE`, …) and dates (`TODAY`, `DATE`, `YEAR`, `DATEDIF`, `EDATE`, `EOMONTH`, `NETWORKDAYS`, …).
+  Dates count in days, as in Excel; `IF(…, "", …)` leaves the field empty.
+- `type` is the result's: `number`, `money`, `text`, `date`, `datetime` or `bool`.
+- Lists, filters, sorting, reports, the dashboard and exports use the result. Errors show as
+  `#DIV/0!`, `#VALUE!` and so on, with the reason on hover.
+- In **Design**, tick *Calculated*: the formula is checked as you type, and the field chips insert
+  `[name]` for you. `formula.js` works formulas out (no `eval`); `tests/formula.test.mjs` tests it
+  (`node tests/formula.test.mjs`).
+
+## Dashboard (`dashboard`)
+
+**Dashboard** in the sidebar shows figures and charts over the tables, with a date range (last 7,
+30 or 90 days, this month, this year, or your own) and filters. Every chart has a table view, and
+**Export** saves the figures as Excel. Without a `dashboard` in `records.json` the app chooses one
+(row counts, money totals, rows over time, the most common choices); editors choose **Change**
+to add, move or remove charts and filters, then save it into `records.json`:
+
+```json
+"dashboard": {
+  "charts": [
+    {"title": "Loans", "table": "loans", "kind": "number", "value": "count"},
+    {"title": "Value by status", "table": "items", "kind": "bar", "value": "sum:value", "group": "status"},
+    {"title": "Loans over time", "table": "loans", "kind": "line", "value": "count", "group": "from", "period": "month"}
+  ],
+  "filters": [{"table": "items", "field": "status"}]
+}
+```
+
+`kind` is `number`, `bar` or `line`; `value` is `count`, or `sum:`, `avg:`, `min:` or `max:` and a
+field; `group` is a field (a date field for lines, with `period` `day`, `week`, `month`, `quarter`,
+`year` or `auto`); `date` picks the date field the range applies to.
+
 ## Where the rows are kept (`storage`)
 
 | storage  | rows live in                               | who sees them |
@@ -83,7 +128,12 @@ imported again, or used as `data/<name>.json`).
   by their name. Large files are added in batches with a progress bar and can be stopped.
 - **A whole database** (Excel workbook, CSV, Access `.accdb`/`.mdb`, SQLite): use the platform's
   **Import a file**. It turns the file into a new copy of this app: one table per sheet or
-  database table, written as `records.json`, `tables.json` and `data/<name>.json`.
+  database table, written as `records.json`, `tables.json` and `data/<name>.json`. From a
+  workbook it also carries over the formulas this app can work out (as calculated fields, a
+  `VLOOKUP` as a link) and writes `findings.json`, which editors see as **What we found**: the
+  formulas carried over and the ones left out (with the reason), and sheets that are forms or
+  reports, totals rows, hidden sheets and columns, repeated rows. It names sheets, columns and
+  counts only, never a row's values; `findings.js` puts it into words.
 - **From Access by hand**: export each table to Excel (*External Data → Export → Excel*), add the
   tables and fields in Design, then import each sheet.
 
@@ -102,8 +152,9 @@ try the app as a visitor.
 
 ## Files
 
-`index.html`, `app.js` (pages: list, row, report), `store.js` (the three kinds of storage and
-links), `fields.js` (field types), `transfer.js` (import and export), `design.js` (Design mode),
+`index.html`, `app.js` (pages: list, row, report, findings), `store.js` (the three kinds of
+storage and links), `fields.js` (field types), `formula.js` (calculated fields), `dashboard.js`
+(the dashboard), `findings.js` (What we found), `transfer.js` (import and export), `design.js` (Design mode),
 `widgets.js` (dialogs and menus), `icons.js`, `style.css`, `app.config.json`, `records.json`,
 `tables.json`, `data/`, and `lib/` (shared helpers, plus SheetJS 0.20.3 for spreadsheets,
 Apache-2.0, licence in `lib/LICENSE.xlsx.txt`).

@@ -5,6 +5,8 @@
 //           changes back into the app (sdk.files.write)
 // Every store gives the same calls: load(), add(), update(), remove(), addMany(), canEdit(row).
 
+import { calculator } from "./formula.js";
+
 // ─── the app's own files ────────────────────────────────────────────────────
 
 /** Text of one of the app's files, or null when the app has no such file. */
@@ -36,12 +38,20 @@ export const slug = (text, sep = "-") => String(text || "").toLowerCase().normal
 /** Fill in what records.json may leave out, so the rest of the app can rely on it. */
 export function normalize(def) {
   const out = { title: def?.title || "", tables: [] };
+  if (def?.dashboard && typeof def.dashboard === "object") out.dashboard = def.dashboard;     // dashboard.js reads it
   for (const t of Array.isArray(def?.tables) ? def.tables : []) {
     if (!t || !t.name) continue;
-    const fields = (Array.isArray(t.fields) ? t.fields : []).filter((f) => f && f.name).map((f) => ({
-      ...f, label: f.label || f.name, type: f.type || "text",
-      ...(f.type === "select" ? { options: Array.isArray(f.options) ? f.options.map(String) : [] } : {}),
-    }));
+    const fields = (Array.isArray(t.fields) ? t.fields : []).filter((f) => f && f.name).map((f) => {
+      const out = { ...f, label: f.label || f.name, type: f.type || "text",
+        ...(f.type === "select" ? { options: Array.isArray(f.options) ? f.options.map(String) : [] } : {}) };
+      if (typeof f.formula === "string") {        // calculated: the type says how the result looks
+        if (!RESULT_TYPES.has(out.type)) out.type = "number";
+        delete out.required;
+        delete out.options;
+        out._table = t.name;
+      } else delete out.formula;
+      return out;
+    });
     out.tables.push({
       ...t, label: t.label || t.name,
       storage: ["shared", "local", "file"].includes(t.storage) ? t.storage : "local",
@@ -53,6 +63,9 @@ export function normalize(def) {
   return out;
 }
 
+/** The types a calculated field's result may have. */
+export const RESULT_TYPES = new Set(["number", "money", "text", "date", "datetime", "bool"]);
+
 /** records.json as saved (no defaults added that weren't there). */
 export function serialize(def) {
   return JSON.stringify({ title: def.title, tables: def.tables.map((t) => {
@@ -61,13 +74,14 @@ export function serialize(def) {
       if (f.required) o.required = true;
       if (f.type === "select") o.options = f.options || [];
       if (f.type === "link") o.table = f.table;
-      for (const [k, v] of Object.entries(f)) if (!(k in o) && !k.startsWith("_") && !["required", "options", "table"].includes(k)) o[k] = v;
+      if (typeof f.formula === "string") o.formula = f.formula;
+      for (const [k, v] of Object.entries(f)) if (!(k in o) && !k.startsWith("_") && !["required", "options", "table", "formula"].includes(k)) o[k] = v;
       return o;
     }), title_field: t.title_field };
     if (t.views?.length) out.views = t.views;
     for (const [k, v] of Object.entries(t)) if (!(k in out) && !k.startsWith("_") && k !== "views") out[k] = v;
     return out;
-  }) }, null, 2) + "\n";
+  }), ...(def.dashboard ? { dashboard: def.dashboard } : {}) }, null, 2) + "\n";
 }
 
 /**
@@ -142,10 +156,31 @@ function fromObjects(list) {
 }
 export const toObjects = (rows) => rows.map((r) => ({ id: r.id, ...r.data }));
 
-/** A field's value in a row (a field called "id" shows the row's id when the row has none of its own). */
+/**
+ * A field's value in a row (a field called "id" shows the row's id when the row has none of its
+ * own). A calculated field is worked out from the row, every time: its inputs may just have changed.
+ */
 export function valueOf(row, field) {
+  if (field.formula !== undefined) return calcOf(row, field).value;
   const v = row.data[field.name];
   return v === undefined && field.name === "id" ? row.id : v;
+}
+
+let calc = null;
+
+/** Calculated fields read the app's tables and follow its links (app.js calls this once). */
+export function useCalculator(app) {
+  calc = calculator({
+    tables: { get: (name) => app.def.tables.find((t) => t.name === name) },
+    resolve: (table, value) => app.links.resolve(table, value),
+    title: (table, value) => app.links.titleOfValue(table, value),
+  });
+}
+
+/** A calculated field's {value, error}: error is a FormulaError (#DIV/0! and friends) or null. */
+export function calcOf(row, field) {
+  if (!calc || !field._table) return { value: null, error: null };
+  return calc.value(field._table, row.data, field);
 }
 
 function cleanData(data) {

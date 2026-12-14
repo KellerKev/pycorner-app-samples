@@ -6,7 +6,8 @@
 import { esc, toast, showError } from "./lib/ui.js";
 import { icon, typeIcon } from "./icons.js";
 import { FIELD_TYPES, describe } from "./fields.js";
-import { slug, saveDefinition, forgetBrowserDesign, DEFAULT_RULES } from "./store.js";
+import { slug, saveDefinition, forgetBrowserDesign, DEFAULT_RULES, RESULT_TYPES } from "./store.js";
+import { checkFormula } from "./formula.js";
 import { confirmDialog } from "./widgets.js";
 
 const STORAGE = {
@@ -99,7 +100,30 @@ function tableEditor(t) {
     </div>`;
 }
 
+/** Is the formula fine? "" or what is wrong (shown under the formula as it is typed). */
+function formulaProblem(t, f) {
+  if (!f.formula.trim()) return "Write the formula, for example [qty] * [price].";
+  return checkFormula(f.formula, t, new Map(draft.tables.map((x) => [x.name, x])), f);
+}
+
+/** The fields a formula may use, as buttons that put [name] into it. */
+function formulaChips(t, f) {
+  const chips = [];
+  for (const x of t.fields) {
+    if (x === f) continue;
+    chips.push([`[${x.name}]`, x.label]);
+    if (x.type === "link") {
+      const target = draft.tables.find((y) => y.name === x.table);
+      for (const y of (target?.fields || []).slice(0, 12)) chips.push([`[${x.name}.${y.name}]`, `${x.label} → ${y.label}`]);
+    }
+  }
+  return chips.slice(0, 60).map(([ins, label]) => `<button type="button" class="chip-btn" data-ins="${esc(ins)}" title="${esc(ins)}">${esc(label)}</button>`).join("");
+}
+
 function fieldEditor(t, f, i, others) {
+  const calc = typeof f.formula === "string";
+  const types = calc ? FIELD_TYPES.filter(([k]) => RESULT_TYPES.has(k)) : FIELD_TYPES;
+  const problem = calc ? formulaProblem(t, f) : "";
   return `
     <li class="d-field" data-field="${i}">
       <div class="d-field-row">
@@ -109,15 +133,22 @@ function fieldEditor(t, f, i, others) {
         </span>
         <span class="d-ico">${typeIcon(f.type)}</span>
         <input type="text" value="${esc(f.label)}" data-f="label" aria-label="Field label" class="d-flabel">
-        <select data-f="type" aria-label="Type of ${esc(f.label)}">${FIELD_TYPES.map(([k, l]) => `<option value="${k}"${k === f.type ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
-        <label class="d-req"><input type="checkbox" data-f="required"${f.required ? " checked" : ""}> Required</label>
+        <select data-f="type" aria-label="${calc ? "Result of" : "Type of"} ${esc(f.label)}">${types.map(([k, l]) => `<option value="${k}"${k === f.type ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        ${calc ? "" : `<label class="d-req"><input type="checkbox" data-f="required"${f.required ? " checked" : ""}> Required</label>`}
+        <label class="d-req" title="Worked out from other fields, like a spreadsheet formula"><input type="checkbox" data-f="calc"${calc ? " checked" : ""}> Calculated</label>
         <button type="button" class="btn ghost icon-btn small danger" data-fdel="${i}" aria-label="Remove ${esc(f.label)}">${icon("trash")}</button>
       </div>
       <div class="d-field-more">
         <span class="mono faint small" title="Short name (kept in the data)">${esc(f.name)}${f.name === t.title_field ? ' · <span class="badge accent">title</span>' : ""}</span>
-        ${f.type === "select" ? `<label class="d-opts">Choices <span class="hint">one per line</span>
+        ${calc ? `<div class="d-formula">
+          <label>Formula <span class="hint">fields in [ ], numbers, + − * / ^ &amp;, and IF, ROUND, SUM, DAYS…</span>
+            <textarea data-f="formula" rows="2" class="mono" spellcheck="false">${esc(f.formula)}</textarea></label>
+          <div class="d-calc-msg small${problem ? " bad" : " ok"}" role="status">${esc(problem || "The formula reads fine.")}</div>
+          <div class="d-chips" aria-label="Fields to use">${formulaChips(t, f)}</div>
+        </div>` : ""}
+        ${!calc && f.type === "select" ? `<label class="d-opts">Choices <span class="hint">one per line</span>
           <textarea data-f="options" rows="3">${esc((f.options || []).join("\n"))}</textarea></label>` : ""}
-        ${f.type === "link" ? `<label class="d-linkto">Links to
+        ${!calc && f.type === "link" ? `<label class="d-linkto">Links to
           <select data-f="table">${others.length ? others.map((o) => `<option value="${esc(o.name)}"${o.name === f.table ? " selected" : ""}>${esc(o.label)}</option>`).join("") : '<option value="">Add another table first</option>'}</select></label>` : ""}
       </div>
     </li>`;
@@ -176,6 +207,10 @@ function wire(main, root, app) {
       } else if (el.dataset.f === "options") {
         f.options = el.value.split("\n").map((s) => s.trim()).filter(Boolean);
         touch();
+      } else if (el.dataset.f === "formula") {
+        f.formula = el.value;
+        showFormulaProblem(el.closest("[data-field]"), t, f);
+        touch();
       }
     }
   });
@@ -186,6 +221,16 @@ function wire(main, root, app) {
     if (el.dataset.k === "storage") { t.storage = el.value; touch(true); }
     else if (el.dataset.k === "title_field") { t.title_field = el.value; touch(true); }
     else if (el.dataset.k === "name" && t._new) { renameTable(t, uniqueTable(slug(el.value) || "table", t)); touch(true); }
+    else if (el.dataset.f === "calc") {
+      const f = t.fields[Number(el.closest("[data-field]").dataset.field)];
+      if (el.checked) {
+        f.formula = f.formula || "";
+        if (!RESULT_TYPES.has(f.type)) f.type = "number";
+        delete f.required;
+      } else delete f.formula;
+      touch(true);
+      if (el.checked) main.querySelector(`[data-field="${t.fields.indexOf(f)}"] [data-f="formula"]`)?.focus();
+    }
     else if (el.dataset.f === "type" || el.dataset.f === "required" || el.dataset.f === "table") {
       const f = t.fields[Number(el.closest("[data-field]").dataset.field)];
       if (el.dataset.f === "type") {
@@ -205,6 +250,19 @@ function wire(main, root, app) {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.pick) { selected = b.dataset.pick; again(); return; }
+    if (b.dataset.ins) {                      // put [field] into the formula where the cursor is
+      const box = b.closest("[data-field]");
+      const area = box.querySelector('[data-f="formula"]');
+      const f = t.fields[Number(box.dataset.field)];
+      const at = area.selectionStart ?? area.value.length, end = area.selectionEnd ?? at;
+      area.value = area.value.slice(0, at) + b.dataset.ins + area.value.slice(end);
+      area.focus();
+      area.selectionStart = area.selectionEnd = at + b.dataset.ins.length;
+      f.formula = area.value;
+      showFormulaProblem(box, t, f);
+      touch();
+      return;
+    }
     if (b.dataset.tmove) { const [i, d] = b.dataset.tmove.split(":").map(Number); move(draft.tables, i, d); touch(true); return; }
     if (b.dataset.fmove) { const [i, d] = b.dataset.fmove.split(":").map(Number); move(t.fields, i, d); touch(true); return; }
     if (b.dataset.vdel) { t.views.splice(Number(b.dataset.vdel), 1); touch(true); return; }
@@ -275,6 +333,15 @@ async function save(app, button) {
   }
 }
 
+function showFormulaProblem(box, t, f) {
+  const msg = box.querySelector(".d-calc-msg");
+  if (!msg) return;
+  const problem = formulaProblem(t, f);
+  msg.textContent = problem || "The formula reads fine.";
+  msg.classList.toggle("bad", !!problem);
+  msg.classList.toggle("ok", !problem);
+}
+
 /** A plain-words problem with the design, or "" when it can be saved. */
 function check(def) {
   if (!def.tables.length) return "Add at least one table.";
@@ -290,6 +357,11 @@ function check(def) {
       if (!f.label.trim()) return `A field in “${t.label}” has no label.`;
       if (fnames.has(f.name)) return `Two fields in “${t.label}” have the short name “${f.name}”.`;
       fnames.add(f.name);
+      if (typeof f.formula === "string") {
+        const problem = f.formula.trim() ? checkFormula(f.formula, t, new Map(def.tables.map((x) => [x.name, x])), f) : "Write its formula.";
+        if (problem) return `“${f.label}” in “${t.label}”: ${problem}`;
+        continue;
+      }
       if (f.type === "link" && !def.tables.some((x) => x.name === f.table && x !== t)) return `Choose which table “${f.label}” links to.`;
       if (f.type === "select" && !(f.options || []).length) return `Give “${f.label}” at least one choice.`;
     }

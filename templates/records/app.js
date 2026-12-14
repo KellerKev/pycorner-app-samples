@@ -6,6 +6,8 @@
 //   #/t/<table>/r/<id>       one row: its form and the rows that link to it
 //   #/t/<table>/new          a new row
 //   #/t/<table>/report       a printable report of the current view
+//   #/dashboard              figures and charts over the tables
+//   #/findings               what the import found in the file this app was made from (editors)
 //   #/design                 design mode (editors)
 
 import { loadSdk } from "./lib/sdk-loader.js";
@@ -16,7 +18,9 @@ import {
   setFormats, currencySymbol, displayText, cellHtml, pillHtml, validate, sortKey, compareKeys, matches, isActive,
   describe, toNumber, toDate, toDateTime, toBool, isEmpty, normalizeUrl, formatMoney, formatNumber, NUMERIC,
 } from "./fields.js";
-import { loadDefinition, normalize, createStore, loadRules, Links, valueOf, seedSources } from "./store.js";
+import { loadDefinition, normalize, createStore, loadRules, Links, valueOf, seedSources, useCalculator, calcOf, readAppFile } from "./store.js";
+import { renderDashboard } from "./dashboard.js";
+import { FINDING_GROUPS, findingText, findingFormula } from "./findings.js";
 import { exportRows, importDialog, searchText } from "./transfer.js";
 import { renderDesign, designDirty, forgetDraft, saveView } from "./design.js";
 import { confirmDialog, promptDialog, popover, closePopover } from "./widgets.js";
@@ -59,9 +63,11 @@ const app = {
   rules: {},                 // tables.json
   editor: null,              // true / false / null (not known)
   fileWriteRefused: false,
+  findings: null,            // findings.json: what the import found, or null
   onSaved,
 };
 app.links = new Links(app);
+useCalculator(app);
 const viewState = new Map(); // table name -> {view, search, filters, sort, columns, page}
 const main = document.getElementById("main");
 const side = document.getElementById("side");
@@ -73,6 +79,7 @@ async function start() {
     app.from = from;
     app.rules = await loadRules(sdk);
     app.editor = await detectEditor();
+    app.findings = await loadFindings();
     buildStores();
     renderChrome();
     window.addEventListener("hashchange", route);
@@ -98,6 +105,14 @@ async function detectEditor() {
   return null;
 }
 const canDesign = () => app.editor !== false;
+
+/** findings.json, written by the import that made this app (null when there is none). */
+async function loadFindings() {
+  try {
+    const f = JSON.parse((await readAppFile(sdk, "findings.json")) || "null");
+    return f && Array.isArray(f.items) ? f : null;
+  } catch { return null; }
+}
 const canWriteFiles = () => !app.demo && app.editor !== false && !app.fileWriteRefused;
 
 /** One store per table. keep: reuse the loaded rows of tables whose storage didn't change. */
@@ -147,7 +162,10 @@ function renderChrome() {
   const designBtn = document.getElementById("design-btn");
   designBtn.hidden = !canDesign();
   designBtn.querySelector("span").textContent = T.design;
+  const found = app.findings && canDesign() ? app.findings.items.filter((x) => findingText(x)).length : 0;
   side.innerHTML = `
+    ${app.def.tables.length ? `<ul class="side-tables side-pages"><li><a href="#/dashboard" data-page="dashboard">${icon("chart")}<span class="nm">Dashboard</span></a></li>
+      ${found ? `<li><a href="#/findings" data-page="findings">${icon("info")}<span class="nm">What we found</span><span class="cnt">${found}</span></a></li>` : ""}</ul>` : ""}
     <div class="side-label">Tables</div>
     <nav aria-label="Tables"><ul class="side-tables">${app.def.tables.map((t) => `
       <li><a href="#/t/${esc(encodeURIComponent(t.name))}" data-table="${esc(t.name)}">${icon("table")}<span class="nm">${esc(t.label)}</span><span class="cnt" data-count="${esc(t.name)}"></span></a></li>`).join("")}
@@ -163,8 +181,9 @@ function updateCounts() {
   }
 }
 
-function markCurrent(name, design) {
+function markCurrent(name, design, page = "") {
   for (const a of side.querySelectorAll("a[data-table]")) a.toggleAttribute("aria-current", a.dataset.table === name && !design);
+  for (const a of side.querySelectorAll("a[data-page]")) a.toggleAttribute("aria-current", a.dataset.page === page);
   document.getElementById("design-btn").classList.toggle("on", !!design);
   side.querySelector("a[aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
@@ -192,6 +211,16 @@ async function route() {
     if (!canDesign()) { location.hash = ""; return; }
     markCurrent(null, true);
     renderDesign(main, app, parts[1]);
+    return;
+  }
+  if (parts[0] === "dashboard" && app.def.tables.length) {
+    markCurrent(null, false, "dashboard");
+    renderDashboard(main, { app, ensure, canDesign }).catch((err) => { main.innerHTML = `<div class="card empty">${icon("info", "big")}<h2>The dashboard can't be shown</h2><p>${esc(plainError(err))}</p></div>`; });
+    return;
+  }
+  if (parts[0] === "findings" && app.findings && canDesign()) {
+    markCurrent(null, false, "findings");
+    renderFindings();
     return;
   }
   let t = parts[0] === "t" ? tableDef(parts[1]) : null;
@@ -439,7 +468,7 @@ function refreshGrid(t) {
       <tbody>${shown.map((r, i) => `<tr data-href="${esc(rowHref(t, r))}">
         <td class="rn">${start + i + 1}</td>${cols.map((f) => f === tf
           ? `<td class="tcol"><a href="${esc(rowHref(t, r))}">${f.type === "link" || f.type === "select" ? cellHtml(f, valueOf(r, f), app.links) : esc(titleOf(t, r))}</a></td>`
-          : `<td class="${NUMERIC.has(f.type) ? "num" : ""} t-${esc(f.type)}">${cellHtml(f, valueOf(r, f), app.links)}</td>`).join("")}</tr>`).join("")}
+          : `<td class="${NUMERIC.has(f.type) ? "num" : ""} t-${esc(f.type)}">${cellOf(f, r)}</td>`).join("")}</tr>`).join("")}
       </tbody></table></div>
     <ul class="cards">${shown.map((r) => `<li><a href="${esc(rowHref(t, r))}">
       <div class="c-main"><div class="c-title">${esc(titleOf(t, r))}</div>
@@ -662,7 +691,7 @@ function renderRow(t, id, params) {
   const editable = row ? store.canEdit(row) : store.can.add;
   if (!row && !editable) { location.hash = listHref; return; }
   const prefill = {};
-  if (!row) for (const [k, v] of params) if (k !== "back" && t.fields.some((f) => f.name === k)) prefill[k] = v;
+  if (!row) for (const [k, v] of params) if (k !== "back" && t.fields.some((f) => f.name === k && f.formula === undefined)) prefill[k] = v;
   const title = row ? titleOf(t, row) : `${T.new_row} · ${t.label}`;
   const refs = row ? referrers(t).filter(({ table }) => !app.stores.get(table.name)?.cantRead) : [];
 
@@ -695,21 +724,47 @@ function metaHtml(row) {
   return bits.length ? `<p class="meta small faint">${bits.join(" · ")}</p>` : "";
 }
 
+/** A cell's HTML: a calculated field that can't be worked out shows its error, as a spreadsheet does. */
+function cellOf(f, row, words = false) {
+  if (f.formula === undefined) return cellHtml(f, valueOf(row, f), app.links);
+  const { value, error } = calcOf(row, f);
+  if (error) return `<span class="calc-err" title="${esc(error.why || "This can't be worked out.")}">${esc(error.code)}</span>`;
+  if (words && f.type === "bool") return value === null ? "" : value ? "Yes" : "No";
+  return cellHtml(f, value, app.links);
+}
+
+/** A formula with the fields' labels in place of their short names: [Unit price] * [Qty]. */
+function formulaText(t, f) {
+  return f.formula.replace(/\[([A-Za-z_]\w*)(?:\.([A-Za-z_]\w*))?\]/g, (m, name, sub) => {
+    const a = t.fields.find((x) => x.name === name);
+    if (!a) return m;
+    const b = sub && a.type === "link" ? tableDef(a.table)?.fields.find((x) => x.name === sub) : null;
+    return `[${a.label}${sub ? `.${b ? b.label : sub}` : ""}]`;
+  });
+}
+
 /** A row as read-only text (for people who may look but not change). */
 function readHtml(t, row) {
   return `<dl class="readonly">${t.fields.map((f) => {
     const v = valueOf(row, f);
-    let html = cellHtml(f, v, app.links);
+    let html = cellOf(f, row);
     if (f.type === "link") { const target = app.links.resolve(f.table, v); if (target) html = `<a class="chip" href="${esc(rowHref(tableDef(f.table), target))}">${esc(app.links.titleOfValue(f.table, v))}</a>`; }
     if (f.type === "longtext" && !isEmpty(v)) html = `<div class="longtext">${esc(v)}</div>`;
-    if (f.type === "bool") html = toBool(v) ? "Yes" : "No";
-    return `<div><dt>${esc(f.label)}</dt><dd>${html || '<span class="faint">—</span>'}</dd></div>`;
+    if (f.type === "bool" && !calcOf(row, f).error) html = toBool(v) ? "Yes" : "No";
+    return `<div><dt>${esc(f.label)}${f.formula !== undefined ? ` <span class="badge calc-badge" title="= ${esc(formulaText(t, f))}">Calculated</span>` : ""}</dt><dd>${html || '<span class="faint">—</span>'}</dd></div>`;
   }).join("")}</dl>`;
 }
 
 function formHtml(t, row, prefill) {
   return `<form id="row-form" novalidate>${t.fields.map((f) => {
     const id = `f-${f.name}`;
+    if (f.formula !== undefined) {
+      return `<div class="field ft-calc" data-calc="${esc(f.name)}">
+        <span class="calc-label">${esc(f.label)} <span class="badge calc-badge">Calculated</span></span>
+        <output class="calc-out" id="${esc(id)}" aria-live="polite">${cellOf(f, row || { data: prefill }, true)}</output>
+        <div class="hint">= ${esc(formulaText(t, f))}</div>
+      </div>`;
+    }
     const v = row ? valueOf(row, f) : prefill[f.name];
     const lockedId = f.name === "id" && row && t.storage !== "shared";
     return `<div class="field ft-${esc(f.type)}" data-fname="${esc(f.name)}">
@@ -790,13 +845,30 @@ function wireForm(t, row, back) {
     if (onlyClear) { if (wrap.classList.contains("invalid") && !problem && !isEmpty(value)) showFieldError(wrap, ""); return; }
     showFieldError(wrap, problem);
   };
+  // calculated fields follow what is typed
+  const outputs = [...form.querySelectorAll("[data-calc]")];
+  const recalc = () => {
+    if (!outputs.length) return;
+    const data = { ...(row ? row.data : {}) };
+    for (const f of t.fields) {
+      if (f.formula !== undefined) continue;
+      const v = readField(form, f);
+      if (v !== undefined) data[f.name] = v;
+    }
+    for (const box of outputs) {
+      const f = t.fields.find((x) => x.name === box.dataset.calc);
+      if (f) box.querySelector("output").innerHTML = cellOf(f, { id: row?.id, data }, true);
+    }
+  };
   form.addEventListener("focusout", (e) => { if (!e.relatedTarget?.closest?.(".form-actions")) check(e, false); });
-  form.addEventListener("input", (e) => check(e, true));
+  form.addEventListener("input", (e) => { check(e, true); recalc(); });
+  form.addEventListener("change", recalc);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = {};
     let firstBad = null;
     for (const f of t.fields) {
+      if (f.formula !== undefined) continue;
       const value = readField(form, f);
       if (value === undefined) continue;
       const wrap = form.querySelector(`[data-fname="${CSS.escape(f.name)}"]`);
@@ -861,6 +933,7 @@ function linkPicker(box, f) {
   const hide = () => { list.hidden = true; search.setAttribute("aria-expanded", "false"); };
   const pick = (r) => {
     hidden.value = r.id;
+    hidden.dispatchEvent(new Event("change", { bubbles: true }));
     current.querySelector(".chip").textContent = titleOf(target, r);
     current.hidden = false;
     searchBox.hidden = true;
@@ -886,7 +959,7 @@ function linkPicker(box, f) {
     const li = e.target.closest("[data-i]");
     if (li) { e.preventDefault(); pick(items[Number(li.dataset.i)]); }
   });
-  box.querySelector("[data-lp-clear]").addEventListener("click", () => { hidden.value = ""; current.hidden = true; searchBox.hidden = false; search.focus(); });
+  box.querySelector("[data-lp-clear]").addEventListener("click", () => { hidden.value = ""; hidden.dispatchEvent(new Event("change", { bubbles: true })); current.hidden = true; searchBox.hidden = false; search.focus(); });
   box.querySelector("[data-lp-change]").addEventListener("click", () => { searchBox.hidden = false; search.focus(); });
 }
 
@@ -966,6 +1039,22 @@ function renderReport(t) {
         </table>
         ${rows.length ? "" : `<p class="muted">${esc(T.empty_filtered)}</p>`}
       </article>
+    </section>`;
+  main.querySelector("#print-btn").addEventListener("click", () => window.print());
+}
+
+// ─── what the import found ──────────────────────────────────────────────────
+
+function renderFindings() {
+  const f = app.findings;
+  const groups = FINDING_GROUPS.map(([key, label, kinds]) => [key, label, f.items.filter((x) => kinds.includes(x.kind) && findingText(x))]).filter(([, , items]) => items.length);
+  main.innerHTML = `
+    <section class="findings" aria-labelledby="find-title">
+      <div class="list-head"><div class="lh-title"><h1 id="find-title">What we found</h1></div>
+        <div class="lh-actions no-print"><button type="button" class="btn" id="print-btn">${icon("print")}<span class="hide-sm">Print</span></button></div></div>
+      <p class="muted">When this app was made${f.file ? ` from ${esc(f.file)}` : ""}${f.made ? ` on ${esc(formatDate(f.made))}` : ""}. It names sheets, columns and counts, never the values in rows. Only the app's editors see this page.</p>
+      ${groups.map(([key, label, items]) => `<div class="card find-group find-${esc(key)}"><h2>${esc(label)} <span class="badge">${items.length}</span></h2>
+        <ul class="find-list">${items.map((x) => `<li>${esc(findingText(x))}${findingFormula(x) ? `<code class="find-formula">${esc(findingFormula(x))}</code>` : ""}</li>`).join("")}</ul></div>`).join("")}
     </section>`;
   main.querySelector("#print-btn").addEventListener("click", () => window.print());
 }
