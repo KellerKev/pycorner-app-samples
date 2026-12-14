@@ -471,6 +471,20 @@ fieldset.storage-pick legend { font-weight: 550; font-size: .92rem; margin-botto
 .find-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
 .find-formula { display: block; margin-top: .15rem; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
 
+/* ─── check against the old file ─────────────────────────────────────────── */
+.check > p { max-width: 70ch; }
+.check .drop { margin-bottom: 1rem; }
+.chk-ok h2, .chk-diff h2 { font-size: 1.05rem; margin: 0 0 .3rem; display: flex; gap: .5rem; align-items: center; }
+.chk-ok { border-left: 4px solid var(--ok); }
+.chk-diff { border-left: 4px solid var(--warn); }
+.chk-table { margin-bottom: .9rem; }
+.chk-table h2 { font-size: 1.05rem; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.chk-totals { width: 100%; max-width: 640px; font-size: .9rem; margin: .4rem 0; }
+.chk-totals td.num, .chk-totals th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.chk-totals th { text-align: left; }
+.chk-pick { display: flex; gap: .5rem; align-items: center; margin-bottom: .6rem; }
+.chk-pick select { width: auto; }
+
 @media print {
   .viz-filters select, .viz-filters input, .viz-toggle, .viz-edit { display: none !important; }
   .viz-filters { display: none; }

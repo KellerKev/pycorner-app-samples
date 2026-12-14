@@ -8,6 +8,7 @@
 //   #/t/<table>/report       a printable report of the current view
 //   #/dashboard              figures and charts over the tables
 //   #/findings               what the import found in the file this app was made from (editors)
+//   #/check                  check the app against the old file it replaced (editors of an imported app)
 //   #/design                 design mode (editors)
 
 import { loadSdk } from "./lib/sdk-loader.js";
@@ -20,6 +21,7 @@ import {
 } from "./fields.js";
 import { loadDefinition, normalize, createStore, loadRules, Links, valueOf, seedSources, useCalculator, calcOf, readAppFile } from "./store.js";
 import { renderDashboard } from "./dashboard.js";
+import { renderCheck } from "./check.js";
 import { FINDING_GROUPS, findingText, findingFormula } from "./findings.js";
 import { exportRows, importDialog, searchText } from "./transfer.js";
 import { renderDesign, designDirty, forgetDraft, saveView } from "./design.js";
@@ -165,7 +167,8 @@ function renderChrome() {
   const found = app.findings && canDesign() ? app.findings.items.filter((x) => findingText(x)).length : 0;
   side.innerHTML = `
     ${app.def.tables.length ? `<ul class="side-tables side-pages"><li><a href="#/dashboard" data-page="dashboard">${icon("chart")}<span class="nm">Dashboard</span></a></li>
-      ${found ? `<li><a href="#/findings" data-page="findings">${icon("info")}<span class="nm">What we found</span><span class="cnt">${found}</span></a></li>` : ""}</ul>` : ""}
+      ${found ? `<li><a href="#/findings" data-page="findings">${icon("info")}<span class="nm">What we found</span><span class="cnt">${found}</span></a></li>` : ""}
+      ${app.findings && canDesign() ? `<li><a href="#/check" data-page="check">${icon("check")}<span class="nm">Old file check</span></a></li>` : ""}</ul>` : ""}
     <div class="side-label">Tables</div>
     <nav aria-label="Tables"><ul class="side-tables">${app.def.tables.map((t) => `
       <li><a href="#/t/${esc(encodeURIComponent(t.name))}" data-table="${esc(t.name)}">${icon("table")}<span class="nm">${esc(t.label)}</span><span class="cnt" data-count="${esc(t.name)}"></span></a></li>`).join("")}
@@ -216,6 +219,11 @@ async function route() {
   if (parts[0] === "dashboard" && app.def.tables.length) {
     markCurrent(null, false, "dashboard");
     renderDashboard(main, { app, ensure, canDesign }).catch((err) => { main.innerHTML = `<div class="card empty">${icon("info", "big")}<h2>The dashboard can't be shown</h2><p>${esc(plainError(err))}</p></div>`; });
+    return;
+  }
+  if (parts[0] === "check" && app.findings && canDesign() && app.def.tables.length) {
+    markCurrent(null, false, "check");
+    renderCheck(main, { app, ensure, sdk }).catch((err) => { main.innerHTML = `<div class="card empty">${icon("info", "big")}<h2>The check can't be shown</h2><p>${esc(plainError(err))}</p></div>`; });
     return;
   }
   if (parts[0] === "findings" && app.findings && canDesign()) {

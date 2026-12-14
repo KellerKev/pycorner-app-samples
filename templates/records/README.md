@@ -134,6 +134,12 @@ imported again, or used as `data/<name>.json`).
   formulas carried over and the ones left out (with the reason), and sheets that are forms or
   reports, totals rows, hidden sheets and columns, repeated rows. It names sheets, columns and
   counts only, never a row's values; `findings.js` puts it into words.
+- **Check against the old file**: an app made by Import a file has an **Old file check** page
+  for its editors. Pick the workbook (or CSV) the app replaced, for the same period: per table
+  the app counts the rows in both, the rows that differ (matched by the title field) and the
+  totals of every number and money field, calculated fields included (`reconcile.js`). It all
+  happens in the browser. **Keep the result** stores the counts and totals, never a row's values,
+  in the person's app save, where an IT partner's migration project reads it.
 - **From Access by hand**: export each table to Excel (*External Data → Export → Excel*), add the
   tables and fields in Design, then import each sheet.
 
@@ -154,7 +160,8 @@ try the app as a visitor.
 
 `index.html`, `app.js` (pages: list, row, report, findings), `store.js` (the three kinds of
 storage and links), `fields.js` (field types), `formula.js` (calculated fields), `dashboard.js`
-(the dashboard), `findings.js` (What we found), `transfer.js` (import and export), `design.js` (Design mode),
+(the dashboard), `findings.js` (What we found), `check.js` and `reconcile.js` (Old file check),
+`transfer.js` (import and export), `design.js` (Design mode),
 `widgets.js` (dialogs and menus), `icons.js`, `style.css`, `app.config.json`, `records.json`,
 `tables.json`, `data/`, and `lib/` (shared helpers, plus SheetJS 0.20.3 for spreadsheets,
 Apache-2.0, licence in `lib/LICENSE.xlsx.txt`).
