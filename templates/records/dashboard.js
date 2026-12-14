@@ -44,7 +44,7 @@ export function autoDashboard(def) {
     const date = t.fields.find((f) => DATE_TYPES.has(f.type));
     const money = t.fields.find((f) => f.type === "money");
     charts.push({ title: t.label, table: t.name, kind: "number", value: "count" });
-    if (money) charts.push({ title: `${money.label}, total`, table: t.name, kind: "number", value: `sum:${money.name}` });
+    if (money) charts.push({ title: /total|sum/i.test(money.label) ? `${money.label} of ${t.label.toLowerCase()}` : `${money.label}, total`, table: t.name, kind: "number", value: `sum:${money.name}` });
     if (date) charts.push({ title: `${t.label} over time`, table: t.name, kind: "line", group: date.name, period: "auto", value: "count" });
     for (const f of t.fields.filter((x) => x.type === "select" && x.formula === undefined).slice(0, 2)) {
       charts.push({ title: `${t.label} by ${lowerFirst(f.label)}`, table: t.name, kind: "bar", group: f.name, value: "count" });
@@ -223,6 +223,11 @@ function autoPeriod(days) {
     let n = 0;
     for (let k = periodStart(lo, p); k <= hi && n <= 61; k = nextPeriod(k, p)) n++;
     if (n >= 4 && n <= 60 && days.length / n >= 2) return p;
+  }
+  for (const p of ["month", "quarter"]) {        // few rows: still more than one point when the dates allow
+    let n = 0;
+    for (let k = periodStart(lo, p); k <= hi && n <= 61; k = nextPeriod(k, p)) n++;
+    if (n >= 2 && n <= 60) return p;
   }
   return "year";
 }
