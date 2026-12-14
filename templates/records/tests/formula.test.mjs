@@ -229,6 +229,7 @@ check("xl array", xl("={1,2}"), "!syntax:an array of values");
 check("xl other column outside table", xl("=B5*G5"), "!other_column:G");
 check("xl VLOOKUP", xl("=VLOOKUP(A5,Products!$A$2:$C$99,2,FALSE)"), "[name.price]");
 check("xl VLOOKUP whole columns", xl("=B5*VLOOKUP(A5,Products!A:C,2,0)"), "[qty] * [name.price]");
+check("xl VLOOKUP FALSE() (LibreOffice)", xl("=VLOOKUP(A5,Products!$A$2:$C$99,2,FALSE())"), "[name.price]");
 check("xl VLOOKUP nearest", xl("=VLOOKUP(A5,Products!A:C,2)"), "!lookup:VLOOKUP without FALSE (a nearest match)");
 check("xl VLOOKUP unknown sheet", xl("=VLOOKUP(A5,Stock!A:C,2,FALSE)"), "!lookup:VLOOKUP");
 check("xl XLOOKUP", xl('=XLOOKUP(A5,Products!A:A,Products!C:C,"none")'), 'IFNA([name.stock], "none")');

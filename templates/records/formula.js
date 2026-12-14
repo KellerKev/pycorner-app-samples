@@ -839,7 +839,9 @@ export function fromExcel(text, { at, table, cell, name, header, lookup }) {
       const r = rangeTok(args[1]);
       if (!r || r.from.col === null || args[2]?.k !== "num") fail();
       const exact = args[3];
-      if (!exact || !((exact.k === "bool" && !exact.v) || (exact.k === "num" && exact.v === 0))) throw new LeftOut("lookup", "VLOOKUP without FALSE (a nearest match)");
+      // FALSE, 0, or FALSE() as LibreOffice and Google Sheets save it
+      const isFalse = (x) => (x.k === "bool" && !x.v) || (x.k === "num" && x.v === 0) || (x.k === "call" && /^FALSE$/i.test(x.fn) && !x.args.length);
+      if (!exact || !isFalse(exact)) throw new LeftOut("lookup", "VLOOKUP without FALSE (a nearest match)");
       sheet = r.sheet || at.sheet; keyCol = Math.min(r.from.col, r.to.col); valueCol = keyCol + args[2].v - 1;
     } else {
       const k = rangeTok(args[1]), v = rangeTok(args[2]);
