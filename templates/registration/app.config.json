@@ -28,6 +28,12 @@
   ],
 
   "texts": {
+    "about": [
+      "Sign-up form with seats left",
+      "Waitlist once the event is full",
+      "Add-to-calendar file",
+      "Check-in at the door and CSV export"
+    ],
     "form": "Registration",
     "attendees": "Attendees",
     "register_title": "Register",

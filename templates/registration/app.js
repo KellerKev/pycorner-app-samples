@@ -54,6 +54,7 @@ const settings = await sdk.settings();
 applyBrand(settings);
 const config = readConfig(settings.config || {});
 const T = config.texts;
+aboutFooter(T.about);
 const E = config.event;
 const attendees = sdk.table("attendees");
 const waitlist = sdk.table("waitlist");
@@ -605,4 +606,15 @@ function exportCsv(list) {
   });
   const day = new Date().toISOString().slice(0, 10);
   download(`${state.tab}-${day}.csv`, "\ufeff" + toCsv(rows, columns), "text/csv;charset=utf-8");
+}
+
+// What the app does, as one quiet line at the foot of the page ("about" in the texts of
+// app.config.json): for visitors and for search engines. An empty "about" shows nothing.
+function aboutFooter(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  if (!list.length || document.querySelector(".about-foot")) return;
+  const foot = document.createElement("footer");
+  foot.className = "about-foot";
+  foot.innerHTML = list.map((x) => `<span>${esc(x)}</span>`).join("");
+  document.body.append(foot);
 }

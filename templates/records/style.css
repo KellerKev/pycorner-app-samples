@@ -491,3 +491,9 @@ fieldset.storage-pick legend { font-weight: 550; font-size: .92rem; margin-botto
   .dash { --viz-1: #257de0; }
   .viz-card, .viz-tile, .find-group { break-inside: avoid; box-shadow: none; }
 }
+
+/* What the app does, one quiet line at the foot of the page ("about" in the texts). */
+.about-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.25rem;
+  padding: .6rem 1rem; font-size: .8rem; color: var(--muted, #5b6475); }
+.about-foot span::before { content: "✓ "; color: var(--accent-text, var(--accent, #4f46e5)); font-weight: 700; }
+@media print { .about-foot { display: none; } }

@@ -66,6 +66,12 @@
   ],
 
   "texts": {
+    "about": [
+      "Pick from your price list, totals as you type",
+      "Volume discount and VAT",
+      "Print or save the quote as a PDF",
+      "Track sent, won and lost quotes"
+    ],
     "tab_new": "New quote",
     "tab_mine": "My quotes",
     "tab_all": "All quotes",

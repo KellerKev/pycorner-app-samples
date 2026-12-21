@@ -23,6 +23,7 @@ const brand = applyBrand(settings);
 const config = settings.config || {};
 const T = config.texts || {};
 const t = (key, fallback = "") => T[key] ?? fallback;
+if (MODE === "main") aboutFooter(T.about);      // not in the speaker or print view
 const deckFile = config.deck || "slides.md";
 const votesTable = sdk.table("votes");
 const channel = "BroadcastChannel" in window ? new BroadcastChannel(`slides:${location.pathname}`) : null;
@@ -656,3 +657,14 @@ if (MODE === "print") setupPrint();
 rebuild();
 if (MODE !== "speaker") post({ type: "deck", text: source, index });
 if (deck.slides.some((s) => s.polls.length)) refreshVotes();
+
+// What the app does, as one quiet line at the foot of the page ("about" in the texts of
+// app.config.json): for visitors and for search engines. An empty "about" shows nothing.
+function aboutFooter(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  if (!list.length || document.querySelector(".about-foot")) return;
+  const foot = document.createElement("footer");
+  foot.className = "about-foot";
+  foot.innerHTML = list.map((x) => `<span>${esc(x)}</span>`).join("");
+  document.body.append(foot);
+}

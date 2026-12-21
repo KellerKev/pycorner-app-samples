@@ -143,3 +143,9 @@ label.inline input { width: auto; padding: .35rem .5rem; }
 .banner { display: flex; gap: .6rem; align-items: center; padding: .7rem .9rem; border-radius: var(--radius-sm); margin: 0 0 1rem;
   background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border)); font-size: .92rem; }
 .banner.warn { background: color-mix(in srgb, var(--warn) 12%, var(--surface)); border-color: color-mix(in srgb, var(--warn) 35%, var(--border)); }
+
+/* What the app does, one quiet line at the foot of the page ("about" in the texts). */
+.about-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.25rem;
+  padding: .6rem 1rem; font-size: .8rem; color: var(--muted, #5b6475); }
+.about-foot span::before { content: "✓ "; color: var(--accent-text, var(--accent, #4f46e5)); font-weight: 700; }
+@media print { .about-foot { display: none; } }

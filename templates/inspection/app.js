@@ -149,6 +149,7 @@ async function start() {
   const settings = await sdk.settings();
   config = settings.config || {};
   texts = config.texts || {};
+  aboutFooter(texts.about);
   applyBrand(settings);
 
   const info = await sdk.table("inspections").info();
@@ -946,4 +947,15 @@ function confirmDialog(title, text, yes) {
     dialog.showModal();
     button.focus();
   });
+}
+
+// What the app does, as one quiet line at the foot of the page ("about" in the texts of
+// app.config.json): for visitors and for search engines. An empty "about" shows nothing.
+function aboutFooter(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  if (!list.length || document.querySelector(".about-foot")) return;
+  const foot = document.createElement("footer");
+  foot.className = "about-foot";
+  foot.innerHTML = list.map((x) => `<span>${esc(x)}</span>`).join("");
+  document.body.append(foot);
 }

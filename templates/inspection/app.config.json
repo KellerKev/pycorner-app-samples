@@ -51,6 +51,12 @@
   ],
 
   "texts": {
+    "about": [
+      "Checklists for site walks and vehicle checks",
+      "Photos and a signature on a phone",
+      "Works offline, sends when back online",
+      "A printable report per inspection"
+    ],
     "tab_inspect": "Inspect",
     "tab_all": "All inspections",
     "start_title": "Start an inspection",

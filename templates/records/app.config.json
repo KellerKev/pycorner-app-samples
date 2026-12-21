@@ -8,6 +8,12 @@
   "date_order": "dmy",
   "page_size": 50,
   "texts": {
+    "about": [
+      "Tables with typed fields and links",
+      "Search, filters and saved views",
+      "Forms and printable reports",
+      "Import from Excel or CSV"
+    ],
     "new_row": "New row",
     "search": "Search",
     "all_rows": "All rows",

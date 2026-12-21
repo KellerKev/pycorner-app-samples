@@ -220,3 +220,9 @@ input.needs, input[aria-invalid=true] { border-color: var(--bad); }
   .report-counts .count, .ri-answer { border: 1px solid #ccc; }
   .report-meta dt, .report-section h2, .ri-note { color: #444; }
 }
+
+/* What the app does, one quiet line at the foot of the page ("about" in the texts). */
+.about-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.25rem;
+  padding: .6rem 1rem; font-size: .8rem; color: var(--muted, #5b6475); }
+.about-foot span::before { content: "✓ "; color: var(--accent-text, var(--accent, #4f46e5)); font-weight: 700; }
+@media print { .about-foot { display: none; } }

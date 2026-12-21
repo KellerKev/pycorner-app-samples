@@ -66,6 +66,12 @@
   ],
 
   "texts": {
+    "about": [
+      "Ratings, choices, NPS and text questions",
+      "One question per screen or all on one page",
+      "Results with charts and the NPS score",
+      "CSV export"
+    ],
     "form": "Form",
     "results": "Results",
     "start": "Start",

@@ -12,6 +12,12 @@
   "poll_refresh_seconds": 4,
 
   "texts": {
+    "about": [
+      "Slides from one Markdown file",
+      "Charts and live audience polls",
+      "Speaker window and overview",
+      "Print to PDF"
+    ],
     "present": "Present",
     "overview": "Overview",
     "speaker": "Speaker view",

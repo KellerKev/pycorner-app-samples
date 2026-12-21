@@ -17,6 +17,7 @@ const brand = applyBrand(settings);
 const config = settings.config || {};
 const T = { ...(config.texts || {}) };
 const t = (key, fallback = "") => T[key] ?? fallback;
+aboutFooter(T.about);
 
 const locale = config.locale || undefined;
 const money = makeMoney(config.currency || "EUR", locale);
@@ -710,3 +711,14 @@ setupTabs();
 setupBuild();
 setupList();
 renderAll();
+
+// What the app does, as one quiet line at the foot of the page ("about" in the texts of
+// app.config.json): for visitors and for search engines. An empty "about" shows nothing.
+function aboutFooter(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  if (!list.length || document.querySelector(".about-foot")) return;
+  const foot = document.createElement("footer");
+  foot.className = "about-foot";
+  foot.innerHTML = list.map((x) => `<span>${esc(x)}</span>`).join("");
+  document.body.append(foot);
+}

@@ -15,6 +15,12 @@
   "autosave_seconds": 1,
   "sample": "data/sample-workbook.json",
   "texts": {
+    "about": [
+      "Formulas, sheets as tabs, charts",
+      "Copy and paste with other spreadsheets",
+      ".xlsx and .csv import and export",
+      "Saves by itself as you type"
+    ],
     "untitled": "Untitled workbook",
     "sheet": "Sheet",
     "workbooks": "Workbooks",
