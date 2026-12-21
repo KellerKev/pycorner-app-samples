@@ -210,3 +210,11 @@ kbd { font-family: var(--mono); font-size: .8rem; background: var(--surface-2); 
   .ql-snow .ql-editor a { color: #000; text-decoration: underline; }
   .ql-editor li[data-list] > .ql-ui { color: #000; }
 }
+
+/* What the app does, under the sign-in note (and on the poll's empty page): for visitors and
+   search engines that see only that screen. The list is "about" in texts. */
+.about-list { list-style: none; padding: 0; margin: 1.25rem auto 0; max-width: 24rem; text-align: left; }
+.doc-list .empty:has(+ .about-list) { padding-bottom: .5rem; }
+.doc-list .about-list { margin: 0 auto 1.75rem; padding: 0 1.25rem; box-sizing: content-box; }
+.about-list li { position: relative; padding: .3rem 0 .3rem 1.6rem; }
+.about-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-text, var(--accent, #4f46e5)); font-weight: 700; }

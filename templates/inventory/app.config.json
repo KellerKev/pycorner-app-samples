@@ -34,6 +34,12 @@
   "sample_items": "data/sample-items.json",
 
   "texts": {
+    "about": [
+      "Items with locations and minimum stock",
+      "Check-out and check-in, with history",
+      "Low stock at a glance",
+      "CSV import and QR labels"
+    ],
     "tab_items": "Items",
     "tab_book": "To book",
     "tab_labels": "Labels",

@@ -56,6 +56,12 @@
   },
 
   "texts": {
+    "about": [
+      "Leave, purchases, IT access or your own types",
+      "Approvers decide with a comment",
+      "Everyone sees where their request stands",
+      "Monthly totals and a CSV export"
+    ],
     "tab_new": "New request",
     "tab_mine": "My requests",
     "tab_approvals": "Approvals",

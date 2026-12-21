@@ -25,6 +25,7 @@ function DEFAULT_TEXTS() {
     read_only: "Only the person who wrote this document can change it. Make a copy to edit your own.",
     changed_elsewhere: "This document was changed somewhere else since you opened it.",
     sign_in: "Sign in to see the documents.",
+    about: ["Headings, lists, checklists, tables, pictures", "Saves by itself as you type", "Word and Markdown import, PDF export", "AI help with your text"],
     local_note: "Your documents stay in this browser on this device. Download a copy now and then as a backup.",
     shared_note: "Documents are shared with everybody who is signed in to this app.",
     too_big: "This document is too big ({size} KB; at most {limit} KB). Make the pictures smaller or split it into two documents.",
@@ -797,13 +798,20 @@ const seededKey = `docs-seeded:${location.pathname}`;
 const seededBefore = () => { try { return localStorage.getItem(seededKey) === "1"; } catch { return false; } };
 const markSeeded = () => { try { localStorage.setItem(seededKey, "1"); } catch { /* private mode */ } };
 
+// What the app does: the "about" texts as a short list, on the screen a visitor who isn't signed
+// in sees (and a search engine, which sees only that screen).
+function aboutList(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  return list.length ? `<ul class="about-list">${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+}
+
 async function start() {
   if (SHARED) {
     try { info = await sdk.table("docs").info(); } catch (err) { showError(err); }
     if (info && !info.can.read) {
       setView("list");
       $("#newBtn").disabled = !info.can.add; $("#importBtn").disabled = !info.can.add;
-      $("#docList").innerHTML = `<p class="empty">${esc(T.sign_in)}</p>`;
+      $("#docList").innerHTML = `<p class="empty">${esc(T.sign_in)}</p>${aboutList(T.about)}`;
       return;
     }
   } else sdk.local.persist();

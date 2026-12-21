@@ -192,11 +192,19 @@ function renderTabs(view) {
 
 // ─── screen: not signed in ──────────────────────────────────────────────────
 
+// What the app does: the "about" texts as a short list, on the screen a visitor who isn't signed
+// in sees (and a search engine, which sees only that screen).
+function aboutList(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  return list.length ? `<ul class="about-list">${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+}
+
 function renderSignIn() {
   main.innerHTML = `<div class="card notice">
     <div class="notice-icon">${icon("lock")}</div>
     <h1>${esc(t("signin_title"))}</h1>
     <p class="muted">${esc(t("signin_text"))}</p>
+    ${aboutList(texts.about)}
   </div>`;
 }
 

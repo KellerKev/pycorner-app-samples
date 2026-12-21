@@ -26,6 +26,7 @@ const DEFAULT_TEXTS = {
   vote_queued: "You are offline: your vote is saved and counted as soon as there is a connection.",
   choose_one: "Choose one answer", choose_many: "Choose one or more answers", thanks: "Thank you, your vote is in.",
   already: "You have voted in this poll.", closed: "Voting has closed.", no_poll: "No poll is open right now.",
+  about: ["Vote on a phone or scan a QR code", "Results update live", "Presenter view for the projector", "Embed the results in slides"],
   waiting: "This page updates by itself when the next poll starts.", votes: "{n} votes", one_vote: "1 vote",
   scan: "Scan to vote", live: "Live", vote_failed: "Your vote could not be sent. Please try again.",
 };
@@ -228,6 +229,13 @@ function render() {
   renderVote();
 }
 
+// What the app does: the "about" texts as a short list, on the screen a visitor who isn't signed
+// in sees (and a search engine, which sees only that screen).
+function aboutList(items) {
+  const list = (Array.isArray(items) ? items : String(items || "").split("\n")).filter(Boolean);
+  return list.length ? `<ul class="about-list">${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+}
+
 function emptyState() {
   const sample = editor && !state.polls.length
     ? `<div class="row center"><button type="button" class="btn primary" data-action="sample">Create the sample poll</button>
@@ -237,6 +245,7 @@ function emptyState() {
       <h2>${esc(editor && !state.polls.length ? "No polls yet" : T.no_poll)}</h2>
       <p class="muted">${esc(editor && !state.polls.length ? "Start with the sample poll, or write your own question." : T.waiting)}</p>
       ${sample}
+      ${editor ? "" : aboutList(T.about)}
     </section>`;
 }
 

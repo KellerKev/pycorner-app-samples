@@ -18,6 +18,12 @@
     "translate": "Translate the following text into {language}. Keep the structure (headings, lists, emphasis)."
   },
   "texts": {
+    "about": [
+      "Headings, lists, checklists, tables, pictures",
+      "Saves by itself as you type",
+      "Word and Markdown import, PDF export",
+      "AI help with your text"
+    ],
     "documents": "Documents",
     "new_document": "New document",
     "untitled": "Untitled document",

@@ -13,6 +13,12 @@
   },
 
   "texts": {
+    "about": [
+      "Vote on a phone or scan a QR code",
+      "Results update live",
+      "Presenter view for the projector",
+      "Embed the results in slides"
+    ],
     "vote_tab": "Vote",
     "results_tab": "Results",
     "manage_tab": "Manage",
