@@ -214,3 +214,5 @@ body { display: flex; flex-direction: column; overflow: hidden; }
   padding: .6rem 1rem; font-size: .8rem; color: var(--muted, #5b6475); }
 .about-foot span::before { content: "✓ "; color: var(--accent-text, var(--accent, #4f46e5)); font-weight: 700; }
 @media print { .about-foot { display: none; } }
+/* the app fills the screen: on a phone the line would take room from it */
+@media (max-width: 640px) { .about-foot { display: none; } }
